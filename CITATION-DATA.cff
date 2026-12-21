@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this dataset when using the computed table. Cite the accompanying manuscript separately for the mathematical results."
+type: dataset
+title: "Replication data for Spectral variance in three-dimensional hierarchical laminates"
+authors:
+  - family-names: "Taylor"
+    given-names: "Dylan"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0002-2407-2482"
+version: "2"

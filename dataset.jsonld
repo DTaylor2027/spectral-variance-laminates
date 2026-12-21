@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Replication data for Spectral variance in three-dimensional hierarchical laminates",
+  "version": "2",
+  "dateCreated": "2026-12-21",
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "@id": "https://orcid.org/0009-0002-2407-2482",
+    "name": "Dylan Taylor",
+    "givenName": "Dylan",
+    "familyName": "Taylor",
+    "jobTitle": "Independent Researcher",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Denver",
+      "addressRegion": "Colorado",
+      "addressCountry": "US"
+    }
+  },
+  "description": "Exact rational spectral moments for 21 finite laminates at equal phase fractions, with Python verification code for version 2 of the manuscript.",
+  "about": {
+    "@type": "ScholarlyArticle",
+    "name": "Spectral variance in three-dimensional hierarchical laminates",
+    "version": "2",
+    "author": {
+      "@id": "https://orcid.org/0009-0002-2407-2482"
+    }
+  }
+}

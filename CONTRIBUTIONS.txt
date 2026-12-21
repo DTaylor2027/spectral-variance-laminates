@@ -1,0 +1,44 @@
+Spectral variance in three-dimensional hierarchical laminates
+Version 2  |  21 December 2026
+
+Dylan Taylor
+Independent Researcher
+Denver, Colorado, USA
+ORCID iD  https://orcid.org/0009-0002-2407-2482
+
+Version history and contributions
+---------------------------------
+This paper revises AIRR version 1, dated 18 December 2026.
+https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/versions/v1/
+
+Research direction and responsibility.
+Dylan Taylor selected the research direction and requested a revision
+addressing the concerns raised in the AIRR screening of version 1. Taylor
+personally reviewed the entire manuscript, including the proofs and
+calculations, as well as the accompanying code and results. Taylor is
+responsible for the scientific judgments in the paper, the decision to
+publish and any corrections.
+
+Mathematical development.
+OpenAI ChatGPT and Codex were used extensively throughout the research
+process, including in the development of the mathematical arguments. They
+developed the matrix inequality for arbitrary layer normals in Section 3,
+worked out the optimum within the coating class in Section 7 and found a
+counterexample outside that class. They also derived the recursive
+construction and limiting bound in Section 8. The sharp constant for
+unrestricted laminates remains open.
+
+Research, writing and computation.
+The AI tools searched the literature, drafted and revised the text and
+proofs, plotted the bounds from the formulas and wrote and ran the Python
+verification programs. The bibliographic details for reference [3] were
+carried over from version 1. The programs use SymPy to check symbolic
+identities and sign conditions and exact rational arithmetic to reconstruct
+finite trees. The accompanying table reports 21 cases at equal phase
+fractions, with construction indices from 2 through 22.
+
+Scope of verification.
+The computational tests check specific identities and finite examples. They
+cannot establish the claims for arbitrary trees or the limiting arguments.
+The program runs and AI-assisted reviews of the reasoning were internal
+checks. The new arguments have not undergone independent peer review.

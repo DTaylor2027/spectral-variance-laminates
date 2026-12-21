@@ -1,0 +1,882 @@
+% Preprint, version 2, 21 December 2026. Compile with pdflatex twice.
+% The verification script in the same directory is included when present.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,listings}
+\definecolor{deep}{HTML}{163850}
+\definecolor{pine}{HTML}{00685F}
+\usepackage[colorlinks=true,linkcolor=pine,urlcolor=pine]{hyperref}
+\hypersetup{pdftitle={Spectral variance in three-dimensional hierarchical laminates},pdfauthor={Dylan Taylor},pdfsubject={Preprint version 2. ORCID https://orcid.org/0009-0002-2407-2482}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{pine}COMPOSITE MATERIALS\quad / \quad TRANSPORT}
+\fancyhead[R]{\sffamily\small\color{pine}PREPRINT \quad / \quad VERSION 2}
+\fancyfoot[L]{\small\color{deep}Dylan Taylor\quad $\cdot$\quad Spectral variance}
+\fancyfoot[R]{\sffamily\small\color{pine}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.12em minus 0.08em}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newsavebox{\displaybox}
+\newcommand{\fitformula}[1]{%
+ \sbox{\displaybox}{$\displaystyle #1$}%
+ \ifdim\wd\displaybox>\linewidth
+  \resizebox{\linewidth}{!}{\usebox{\displaybox}}%
+ \else\usebox{\displaybox}\fi}
+\begin{document}
+{\LARGE\bfseries\color{deep}Spectral variance in three-dimensional hierarchical laminates\par}
+{\sffamily\small\setlength{\parskip}{0pt}
+\textbf{Dylan Taylor}\par
+Independent Researcher\par
+Denver, Colorado, USA\par
+ORCID iD\enspace \href{https://orcid.org/0009-0002-2407-2482}{https://orcid.org/0009-0002-2407-2482}\par
+\smallskip
+Version 2\quad $\cdot$\quad 21 December 2026\par}
+\medskip
+\textbf{Abstract.} Consider the spectral measure of a three-dimensional hierarchical laminate with phase conductivities $z$ and $1$. Let $g$ be the volume fraction of the second phase, $V$ the variance and $\delta$ the excess of the spectral mean over $g/3$. At every fixed $0<g<1$, the infimum of $V$ has order $\delta^{3/2}$ as $\delta$ decreases to zero. A matrix inequality at each split bounds $(V+\delta^2)/(\sqrt g\,\delta^{3/2})$ from below by $\sqrt{11/162}$ for arbitrary layer normals. The sharp lower bound in a class formed by repeated coatings and isotropization is $1/\sqrt6$. Mixing anisotropic branches before isotropization can violate that bound. At every prescribed $0<\delta<g/12$, a sequence of finite laminates with isotropic effective tensors approaches $2/(3\sqrt3)$ for the same ratio. We also obtain a two-contrast exclusion test at equal fractions and solve a spectral relaxation for periodic cells with prescribed slice bounds.
+
+\section{Two distinct questions of sharpness}
+
+Take phases of scalar conductivities $z$ and $1$ in fractions $f$ and $g=1-f$, with $0<f<1$. One fixed geometry gives the normalized trace $s(z)=\operatorname{tr}K(z)/3$. The probability measure $\nu$ in \S{}2 has mean $q$ and variance $V$. Put
+
+\[
+\fitformula{\delta=q-g/3,\qquad X=g\delta,\qquad Y=g(V+\delta^2).}
+\]
+
+Here and below, isotropy of a laminate means that its effective tensor is a scalar multiple of the identity at every positive contrast. The geometry need not be invariant under all rotations. The notation $f,g,q,V,\delta,X,Y$ refers to the spectral data throughout. The matrices and transfer functions introduced for individual proofs are local to those arguments.
+
+For positive $\delta$, the ratio $Y/X^{3/2}$ separates two questions. How small can the ratio be for an actual laminate? How large a lower bound can a particular proof establish?
+
+\textbf{Theorem 1.} Every finite hierarchical laminate with arbitrary normals, and every weak spectral limit at nonpure fraction, satisfies $\delta\ge0$ and, with $x=\sqrt{\delta/g}$,
+
+\[
+\fitformula{V\ \ge\ \sqrt g\,\delta^{3/2}
+ \max\left\{c_*-x,\ \frac4{25}\left(1-\frac{10x}3\right)_+^2\right\},
+ \qquad c_*=\sqrt{11/162}=0.2605786533\ldots .}
+\]
+
+Here $r_+=\max(r,0)$. The first branch is proved by a matrix inequality on the tree. For every $0<\delta\le g/6$ an isotropic laminate attains
+
+\[
+\fitformula{V=\sqrt g\,\delta^{3/2}(1/\sqrt6-x).}
+\]
+
+\textbf{Theorem 2.} In the class of \S{}7, formed from pure $z$ by blocks of coatings with phase $1$, trace isotropization and optional branching at equal volume fractions, $Y\ge X^{3/2}/\sqrt6$. The construction above therefore minimizes the variance in this class throughout $0<\delta\le g/6$.
+
+\textbf{Theorem 3.} For each integer $n\ge2$ and each $0<\delta\le g(n-1)/(12n)$, a finite isotropic hierarchical laminate with coordinate-axis normals realizes
+
+\[
+\fitformula{\frac{Y}{X^{3/2}}=c_n=\frac{2n-1}{3\sqrt{3n(n-1)}}.}
+\]
+
+The sequence starts at $1/\sqrt6$ and decreases strictly to $2/(3\sqrt3)$. At any fixed fraction, let $C(f)$ denote the infimum of $Y/X^{3/2}$ among all finite trees with $\delta>0$. The same infimum results on including weak spectral limits from this fixed fraction, by continuity at positive shift. In particular,
+
+\[
+\fitformula{c_*\ \le\ C(f)\ \le\ \frac{2}{3\sqrt3}=0.3849001794\ldots .}
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{variance-bounds.pdf}
+\caption{Scaled variance $V/(\sqrt g\,\delta^{3/2})$ against $x=\sqrt{\delta/g}$. Values at zero are limits. The dashed line ends at $1/\sqrt{12}$, where the stated value is obtained in the weak closure. The shaded region is excluded for all hierarchical laminates.}
+\end{figure}
+
+The coefficient for unrestricted trees remains open. Version 1 bounded it between $1/5$ and $1/\sqrt6$. The lower estimate above applies to all layer directions. The improved upper bound comes from varying the order of mixing and isotropization, using only the three coordinate directions. The same bounds hold if one restricts the infimum to any interval $0<\delta<\varepsilon$. Section 3 proves the lower estimate. Sections 4 to 6 develop a separate analytic approach. Section 8 gives the construction and a shorter counterexample to extending Theorem 2. Section 9 treats two fixed contrasts. Section 10 distinguishes an extremal probability measure from a realizable periodic cell.
+
+Milton [1] posed the three-dimensional question of matching two-phase conductivity functions by laminates. Bogdan [2] introduced a determinant obstruction and the two-reading test below. Version 1 cited [3] for a reported separation in a dilute regime. The arguments below are independent of that claim. For background on laminates and spectral measures see [4].
+
+\section{The spectral measure on a tree}
+
+Weight each leaf by its volume. For a split of mass $m$ into proportions $\eta,1-\eta$, let $\psi$ take the values $\sqrt{(1-\eta)/(m\eta)}$ and $-\sqrt{\eta/(m(1-\eta))}$ on its two children and zero elsewhere. It has mean zero and norm one. Disjoint splits have disjoint supports. At nested splits the coarser function is constant on the finer support, so the two functions are orthogonal. A binary tree with $N$ leaves has $N-1$ such functions, which therefore span all mean-zero leaf data.
+
+Let $\Gamma$ act columnwise by summing the projections onto these functions tensored with $nn^\top$, using the normal $n$ of each split. Equip matrix fields with the volume-averaged Frobenius inner product. The split coefficient of a field equals $\sqrt{m\eta(1-\eta)}$ times the difference of its child averages. The difference in electric fields is normal, and the difference in fluxes has zero normal component. Thus for three unit loadings, phase indicator $\chi$ and $h=z-1$,
+
+\[
+\fitformula{\mathbb E E_z=I,\qquad \Gamma(E_z-I)=E_z-I,\qquad
+ \Gamma[(1+h\chi)E_z]=0.}
+\]
+
+With $v=\chi I$, $T=\chi\Gamma\chi$ and $W=\Gamma v$, these identities give $E_z=I-h\Gamma(\chi E_z)$ and $\chi E_z=(I+hT)^{-1}v$. Every term of $W$ is a scalar times $nn^\top$. Taking traces reconstructs $\chi-f$, and orthogonality gives $\|W\|^2=fg$. These identities also hold on a periodic cell using the mean-zero gradient projection with Fourier symbol $kk^\top/|k|^2$ at nonzero $k$. To avoid ambiguity, $\mathbb E_1$ denotes conditioning on the variable phase, whereas a coating with phase $1$ means a layer of conductivity one.
+
+The positive contraction $T$ has spectral resolution $P_T$. Write $d\omega=\langle v,dP_T v\rangle/f$. Its mass is $3$, and its first moment is $\langle v,Tv\rangle/f=g$. Hence $d\nu=t\,d\omega/g$ is a probability on $[0,1]$. The mean flux gives
+
+\[
+\fitformula{s(1+h)=1+\frac{fh}{3}\int\frac{d\omega(t)}{1+ht}
+      =1+fh-\frac{fgh^2}{3}\int\frac{d\nu(t)}{1+ht}.}
+\]
+
+In particular $q=s'''(1)/(2fg)$ and $V=-s^{(4)}(1)/(8fg)-q^2$. Since $Tv=\chi W$, conditional expectation on $\chi=1$ gives $\mathbb E_1\operatorname{tr}W^2=\|Tv\|^2/f=gq$. The inequality $\operatorname{tr}W^2\ge g^2/3$ on that phase proves $\delta\ge0$.
+
+\section{A matrix inequality for arbitrary normals}
+
+We prove the first branch of Theorem 1 by assigning a scalar potential to each node. The decrease in potential at each split is controlled by its contribution to $Y$. Only at the root and the leaves will we need to evaluate the potential.
+
+In the notation of Section 1 the target is
+\[
+\fitformula{Y\ge \sqrt{11/162}\ X^{3/2},\qquad \sqrt{11/162}=0.2605786533\ldots,}
+\]
+for every finite hierarchical laminate, and hence for weak spectral limits at nonpure fraction. The child fractions may differ, and the normals can change from node to node.
+
+\subsection*{Fields on the tree}
+
+Set $M=\chi(W-gI/3)=(T-gI/3)v$. This symmetric matrix field is trace free. Since $\Gamma$ is an orthogonal projection and $\chi M=M$, the spectral theorem gives
+\[
+\fitformula{\|M\|^2/f=X,\qquad \|\Gamma M\|^2/f
+ =\int t(t-g/3)^2\,d\omega(t)=Y .}
+\]
+Fix $L>0$ and put $k=12/11$. For each node let the local averages be
+\[
+\fitformula{p=\mathbb E_{\rm node}\chi,\qquad U=\mathbb E_{\rm node}M,
+ \qquad A=(L-g/(6k))I+\tfrac1{2k}\mathbb E_{\rm node}W.}
+\]
+If the split has normal $n$ and $N=nn^\top$, the quantity $A-pN/(2k)$ has the same value at the node and its two children. Indeed the split term of $W=\Gamma(\chi I)$ changes the conditional average of $W$ by the change in $p$ times $N$. The squared projection norm $\|\Gamma M\|^2$ is the sum over nodes of their masses times the increase of $\|Un\|^2$ from each node to its children in expectation, with $n$ fixed for that split.
+
+\subsection*{Convexity along a split}
+
+For real symmetric $H,A$ take the following maximum over real symmetric $R$. We write $R\succeq A$ when $R-A$ is positive semidefinite.
+\[
+\fitformula{F_R(H,A)=\operatorname{tr}\left[(2R^2-2RA-2AR)H+2AR^2-\tfrac43R^3\right],
+ \qquad F(H,A)=\max_{R\succeq0,\ R\succeq A}F_R(H,A).}
+\]
+The maximum exists and is continuous. Indeed the negative cubic term bounds maximizing matrices uniformly on compact parameter sets. A feasible $R$ remains feasible under a change $A\mapsto A'$ upon adding $\|A'-A\|_{\rm op}I$ to $R$. These facts give both semicontinuity inequalities.
+
+Put $B=kpF(U/p,A)$ when $p>0$, and $B=0$ at $p=0$, where $U=0$. We claim that along each segment joining two children the function
+\[
+\fitformula{J=\|Un\|^2+B}
+\]
+is convex. For fixed $R$ the corresponding expression $J_R$ is $\|(U-pR)n\|^2$ plus an affine function of $(p,U)$ since $A-pN/(2k)$ is fixed. Indeed, for symmetric $U$ the terms from the variable part $pN/(2k)$ of $A$ are $-2p(Un)\cdot(Rn)+p^2\|Rn\|^2$. The feasible set for $R$ may change along a segment, so this square alone requires one further argument.
+
+Orient the segment so $p$ is nondecreasing, and take any interior point with affine parameter $t=0$. The case $p\equiv0$ is immediate. Otherwise take $R$ maximizing at zero. This $R$ is feasible for $t\le0$. For small $t>0$, write $D=\dot A\succeq0$ and let $P$ project onto $\ker(R-A(0))$. A feasible choice is
+\[
+\fitformula{R(t)=R+tPDP+Ct^2P .}
+\]
+It is positive semidefinite. On the orthogonal complement of the kernel, $R(t)-A(t)$ is bounded below by some $aI$ with $a>0$ for small $t$. Its kernel block is $Ct^2P$ and the off-diagonal block has norm at most $t\|D\|_{\rm op}$. Taking $C\ge\|D\|_{\rm op}^2/a$ suffices by the Schur complement, with the full-kernel and zero-kernel cases immediate. Moreover
+\[
+\fitformula{\nabla_R F_R=-2[(R-A)(R-H)+(R-H)(R-A)],}
+\]
+so $P(\nabla_R F_R)P=0$. Consequently $J$ has a lower supporting function equal to $J_R(t)$ to the left and $J_{R(t)}(t)$ to the right, differentiable at zero and convex on the left.
+
+If $J$ exceeded a chord then, for sufficiently small $\varepsilon>0$, so would $J+\varepsilon t^2$ relative to its own chord. Subtract the new chord and take a positive interior maximum. At that point the lower supporting function with the same adjustments must have a local maximum. Its derivative must vanish. Strict convexity on the left then forces it above the horizontal tangent immediately to the left of the contact point, a contradiction. This proves the claim. At an endpoint with $p=0$ the extension is continuous along the segment since $U/p$ stays constant.
+
+\subsection*{Evaluation at the root and the leaves}
+
+Whenever $A,H$ commute, a maximizer is the joint diagonal matrix $R_*=\max(0,A,H)$, with maximum taken entrywise in a common eigenbasis. To verify this without assuming the optimizer commutes, let $Z=R_*-A$, $C=R_*-H$ and $D=R-R_*$. Expansion gives
+\[
+\fitformula{F_R-F_{R_*}=-4\operatorname{tr}(ZCD)-2\operatorname{tr}((Z+C)D^2)
+ -\tfrac43\operatorname{tr}(D^3)\le0.}
+\]
+Indeed $Z,C$ are commuting positive semidefinite matrices and $ZC$ is supported on the kernel of $R_*$. Thus $\operatorname{tr}(ZCD)=\operatorname{tr}(ZCR)\ge0$. Also $D+Z\succeq0$, so $\operatorname{tr}D^3\ge-\operatorname{tr}(ZD^2)$.
+
+At the root $A=(L-g/(6k))I$ and $U$ is trace free, so already the feasible choice $R=(L-g/(6k))_+I$ gives $B\ge0$. At selected leaves $p=1$, $H=U=M$, $A=LI+H/(2k)$. If $v_i$ are the eigenvalues of $H/L$, then
+\[
+\fitformula{B+L\operatorname{tr}H^2=kL^3\sum_i h(v_i).}
+\]
+Set $a=1/(2k)=11/24$, $b=1-a=13/24$, $d=2ab$, $e=2a^2(1-a/3)$. Substituting the maximizer $\max(0,1+av,v)$ in each coordinate gives
+\[
+\fitformula{h(v)=\begin{cases}
+ 2av^2,&v<-1/a,\\
+ 2/3-2bv-dv^2-ev^3,&-1/a\le v\le1/b,\\
+ -2bv^2-v^3/4,&v>1/b .
+ \end{cases}}
+\]
+
+\subsection*{The terminal estimate}
+
+For every zero-sum triple, $\sum h(v_i)\le2$. First suppose two entries are $-x,-y$ with $x,y\ge0$, and put $s=x+y$. For $s\le1/b$ sum the middle polynomial using $\sum v_i^3=3xys\ge0$. For $s\ge1/b$ use
+\[
+\fitformula{h(-x)\le2/3+2bx+2ax^2,\qquad
+ h(s)\le2/3-2bs-ds^2-s^3/4.}
+\]
+The first follows from $e/a\le d+2a$ on the middle branch, and the second from $2/3-2bs+2b^2s^2>0$. Hence $\sum h\le 2+(2a^2-s/4)s^2\le2$, since $8a^2 b<1$.
+
+On $[0,\infty)$ the two polynomial pieces of $h$ have negative second derivatives and matching first derivatives at $1/b$. If two nonnegative entries sum to $2r$, concavity bounds the sum by $2h(r)+h(-2r)$. For $0\le r\le1/(2a)$ this equals $2-6dr^2+6er^3\le2$ since $e\le2ad$. For $r\ge1/(2a)$ the deficit is
+\[
+\fitformula{2-2h(r)-h(-2r)=\tfrac12(r-2)^2(r+1)-\tfrac43(1-br)_+^3.}
+\]
+Indeed $h(r)=-2br^2-r^3/4+\tfrac23(1-br)_+^3$ for all $r\ge0$. The deficit is nonnegative since $(1-br)_+\le (2-r)_+/2$ and $2-r\le3(r+1)$. This proves the scalar estimate. The triples $(0,0,0)$ and $(2,2,-4)$ give equality in this estimate. Equality in the full tree bound would also require equality through the splits.
+
+Convexity gives the split inequality
+\[
+\fitformula{\mathbb E_{\rm children}\|U_{\rm child}n\|^2-\|Un\|^2
+ \ge B-\mathbb E_{\rm children}B_{\rm child}.}
+\]
+After multiplication by node masses the right side telescopes. At each selected leaf the terminal estimate gives $B\le2kL^3-L\operatorname{tr}M^2$, while all other leaves have $B=0$. Hence
+\[
+\fitformula{fY+\mathbb E B_{\rm leaf}\ge B_{\rm root}\ge0,
+ \qquad Y\ge LX-2kL^3.}
+\]
+For $X>0$ take $L=\sqrt{X/(6k)}$. For $X=0$ use $Y\ge0$. This yields $Y\ge\sqrt{2/(27k)}\ X^{3/2}$, as claimed.
+
+\section{A determinant inequality and its application}
+
+We now turn to a different estimate. It gives the second branch of Theorem 1 and the exclusion test at two fixed contrasts. We also use it to distinguish the best coefficient for one comparison from the best coefficient for laminates.
+
+\subsection*{The analytic estimate}
+
+For a strictly proper real rational matrix $U$ without poles in $\Re y\ge0$ put $\|U\|_2^2=\int_{\mathbb R}\|U(iw)\|_F^2\,dw/(2\pi)$.
+
+\textbf{Lemma 4.} Suppose $G=yI+Z+U$ has nonzero determinant on the closed right half-plane except possibly at zero. For a real symmetric $Z=P-N$ with $P,N\ge0$ and $PN=0$,
+
+\[
+\fitformula{\|U\|_2^2\ge \operatorname{tr}(N^3)/3.}
+\]
+
+\textbf{Proof.} Set $B=yI+P$, $J=GB^{-1}-I=-N/y+UB^{-1}$ and $d=\det(I+J)$. In the open half-plane $d$ is holomorphic and zero-free. Simple connectivity gives a logarithm. The power series at infinity selects the unique branch tending to zero. At nonzero boundary points the branch continues locally. Near zero rationality gives $d=y^\ell d_0$ for an integer $\ell$ and holomorphic $d_0$ with $d_0(0)\ne0$. The logarithm there differs from $\ell\log y+\log d_0$ by a constant multiple of $2\pi i$. Its growth is at most logarithmic, uniformly in the right half-disc.
+
+Define
+\[
+\fitformula{H(y)=\operatorname{tr}N^2-2\operatorname{tr}(NU)
+ -2y^2\{\operatorname{tr}J-\log d\}.}
+\]
+
+At $y=iw\ne0$, applying $a-1-\log a\ge0$ to the squared singular values of $I+J$ gives, in dimension $m$,
+
+\[
+\fitformula{0\le w^2(\|I+J\|_F^2-m-2\log |d|)
+=w^2\|UB^{-1}\|_F^2+\Re H(iw)
+\le \|U(iw)\|_F^2+\Re H(iw).}
+\]
+
+Here $B^{-1}N=N/y$ and $\|iwB^{-1}\|_{\rm op}\le1$. Since $J=O(1/y)$ at zero, $H$ is bounded there. At infinity write $U=U_0/y+O(y^{-2})$. Then $J=-N/y+U_0/y^2+O(y^{-3})$. The logarithm series gives
+
+\[
+\fitformula{\operatorname{tr}J-\log d=\frac{\operatorname{tr}N^2}{2y^2}
+ +\frac{\operatorname{tr}(N^3)/3-\operatorname{tr}(NU_0)}{y^3}+O(y^{-4}).}
+\]
+
+Consequently $H=-2\operatorname{tr}(N^3)/(3y)+O(y^{-2})$. Integrate upwards on the imaginary axis from $-iR$ to $iR$, detouring to the right on a semicircle of radius $\varepsilon$. Its contribution is $O(\varepsilon)$. The outer arc runs from angle $\pi/2$ to $-\pi/2$ and contributes $2\pi i\operatorname{tr}(N^3)/3+O(R^{-1})$. The closed integral vanishes. Divide by $2\pi i$ and take real parts. The integral of $\Re H(iw)$ converges absolutely because the leading term is imaginary. Its normalized value is $-\operatorname{tr}(N^3)/3$, proving the claim.
+
+For the scalar case $Z=-a<0$, take $G_n=y(y/(y+a/n))^n$. The integrated excess equals the integral of $w^2(e^{-u}-1+u)$ against $dw/(2\pi)$, where $u=n\log(1+a^2/(n^2w^2))$. It tends to zero by domination by $\min(a^2,a^4/(2w^2))$. Diagonal sums give sharpness in this analytic class.
+
+\subsection*{Leaf invertibility}
+
+For $z\notin(-\infty,0]$ the Hermitian parts of $e^{-i\arg(z)/2}K_j$ are positive definite in the pure phases. Assume this at both children, put $\Delta=K_1-K_2$ and $\beta=n^\top((1-\eta)K_1+\eta K_2)n$. The rotated scalar $\beta$ has positive real part. The child maps are
+
+\[
+\fitformula{A_1=I-(1-\eta)nn^\top\Delta/\beta,\qquad A_2=I+\eta nn^\top\Delta/\beta .}
+\]
+
+Their weighted mean is $I$. Normal flux continuity gives $n^\top K_1A_1=n^\top K_2A_2$. Consequently $\sum_j\eta_j(A_j-I)^*K_jA_j=0$ for shares $\eta_1=\eta,\eta_2=1-\eta$. The parent tensor is $\sum_j\eta_j A_j^*K_jA_j$. Its rotated Hermitian part is strictly positive since a nonzero vector cannot be annihilated by both maps. Induction applies. The determinants are $n^\top K_2n/\beta$ and $n^\top K_1n/\beta$, so every leaf product is invertible.
+
+\subsection*{From the resolvent to a scalar integral}
+
+Take real rational functions $\phi=y+O(1)$ and $P_0=y+p+O(y^{-1})$ without poles on the closed right half-plane. Away from zero there, require $\phi\notin(-\infty,0]$ and $P_0\ne0$. Allow $\phi(0)\ge0$. On $\chi=1$ use $G=P_0E_{1+1/\phi}$ and $Z=pI-W$. For the residual $U=G-yI-Z$, extended by zero off the selected phase, the scalar multiplier is
+
+\[
+\fitformula{R_t(y)=P_0(y)\frac{\phi(y)}{\phi(y)+t}-y-p+t,\qquad
+\chi U=R_T(y)v .}
+\]
+
+The resolvent identity in \S{}2 gives the second formula, including the term $Tv=\chi W$. At $t=0$ cancel $\phi$ before evaluating at zero. For $t>0$ the denominator is nonzero there. Each multiplier is strictly proper and stable. At each frequency the spectral theorem gives $\mathbb E_1\|U(iw)\|_F^2=\int |R_t(iw)|^2d\omega(t)$. Integrating this nonnegative identity and applying Lemma 4 on each selected leaf yields
+\[
+\fitformula{\mathbb E_1\operatorname{tr}(Z_-^3)\le 3\int\|R_t\|_2^2d\omega
+ =9\|R_0\|_2^2+3g\int\frac{\|R_t\|_2^2-\|R_0\|_2^2}{t}\,d\nu .}
+\]
+
+Here $Z_-$ is the positive semidefinite negative part. Subtraction before division accounts for any atom of $\omega$ at zero. For finite trees $\nu$ has no such atom. The quotients used below have continuous extensions there.
+
+
+\section{The sharp matrix threshold}
+
+\textbf{Lemma 5.} Let $Z$ be a real symmetric matrix of order three, $\operatorname{tr}Z=-b<0$. The inequality
+\[
+\fitformula{\operatorname{tr} Z^2-L\operatorname{tr}(Z_-^3)\le b^2/3-Lb^3/9}
+\]
+holds for every such $Z$ exactly when $Lb\ge\theta_*$, where
+\[
+\fitformula{\theta_*=\frac{2(m_*-1/3)}{m_*^2}=1.433762834\ldots,\qquad
+m_*^3-m_*^2+1/9=0,\quad m_*>2/3 .}
+\]
+
+\textbf{Proof.} Put $u_i=-\lambda_i(Z)/b$, so that $\sum u_i=1$. We need
+\[
+\fitformula{\sum u_i^2-1/3\le \theta\left(\sum (u_i)_+^3-1/9\right),\qquad \theta=Lb .}
+\]
+The bracket is nonnegative by convexity. For two positive entries of fixed sum $s$ and product $r$ their contribution to the difference of the sums is $s^2-\theta s^3+(3\theta s-2)r$. It is affine in $r$. On the nonnegative simplex a maximizer with fewest positive entries must have them equal, since an unequal pair could be improved or merged. The cases of one, two and three equal positive entries require at most $\theta=6/5$.
+
+For only one positive entry $u\ge1$, the other squares total at most $(u-1)^2$ and $2u^2-2u+2/3\le u^3-1/9$ by differentiation. With two positive entries and a negative one, the same product argument leaves the previous case or $(m,m,1-2m)$ with $m\ge1/2$. Thus the remaining requirement is $\theta\ge R(m)$, where
+\[
+\fitformula{R(m)=\frac{6(m-1/3)^2}{2m^3-1/9},\qquad
+R'(m)=\frac{-12(m-1/3)(m^3-m^2+1/9)}{(2m^3-1/9)^2}.}
+\]
+
+The cubic is negative at $1/2$, decreases to $2/3$ and then increases without bound. The maximum is $R(m_*)=\theta_*$. The extremizing triple proves necessity. For the rational calculations below we retain $\theta=717/500>\theta_*$, checked by the cubic discriminant in the companion script.
+
+On the selected phase $\operatorname{tr}Z=3p-g=-b$ and $\mathbb E_1\operatorname{tr}Z^2=b^2/3+g\delta$. Taking $p=g/3-a$ with $0<a<g/3$, $b=3a$ and $P_0=y+p$, we have $R_0=0$. Sections 4 and 5 now give
+\[
+\fitformula{\frac{2a\delta}{\theta}+\frac{2a^3}{g}\le \int H(t)\,d\nu(t),\qquad H(t)=2\|R_t\|_2^2/t.}
+\]
+
+\section{Variance bounds by rational comparison}
+
+\subsection*{A bound away from the endpoint}
+
+Take $\theta=36/25$, $d=q-p$, $e>0$, $D=d+e$, and $\phi=y(y+e)/(y+D)$. The numerator of $\phi+t$ is $y^2+(t+e)y+Dt$, stable for $t>0$. Direct substitution gives
+\[
+\fitformula{R_t=t\frac{(t-q)y+D(t-p)}{y^2+(t+e)y+Dt},\qquad
+ H(t)=\frac{t(t-q)^2+D(t-p)^2}{t+e}.}
+\]
+For instance, the companion Gramian is $\operatorname{diag}(1/(Dt),1)/(2(t+e))$. Put $Q=q+e$. Polynomial division and centering give
+\[
+\fitformula{\int H\,d\nu=V+\frac{Dd^2}{Q}
+ +d(1-2D/Q+Dd/Q^2)\int\frac{(t-q)^2}{t+e}\,d\nu
+ \le\frac D e V+\frac{Dd^2}{Q}.}
+\]
+Here $0<d<D<Q$ since $p>0$. The coefficient of the last integral is at most $d$, and the integral lies between zero and $V/e$. It follows that
+\[
+\fitformula{V\ge\frac eD\left(\frac{2a\delta}{\theta}+\frac{2a^3}{g}-\frac{Dd^2}{q+e}\right).}
+\]
+For $0<x=\sqrt{\delta/g}<3/10$ put $c=3/10-2x/5$, $h_0=1-10x/3$, $u=2h_0/5$, $a=gxc$ and $e=gxu$. With $v=c+x$, $m=u+v$, $Q_0=1/3+x^2+xu$, the excess of this bound divided by $g^2x^3$ over $4h_0^2/25$ is $uJ/(mQ_0)$, where
+\[
+\fitformula{J=(25c/18+2c^3-2h_0m/5)Q_0-mv^2 .}
+\]
+Substitute $x=3z/(10+10z)$. The coefficients of $28125000(1+z)^5J$ in descending order are $5037,466951,1369255,1321050,432250,15625$. This proves the second branch. At larger $x$ that branch is zero.
+
+\subsection*{A centered comparison and its limitation}
+
+We next quantify the limitation of the fixed comparison used in version 1. The resulting endpoint coefficient is smaller than $c_*$. Fix $\alpha=71/200$, $\theta=717/500$. It suffices to treat $0<x<0.200147$. Set $d=\alpha gx$, $a=(\alpha-x)gx$ and $p=g/3-a>0$. Use the dimensionless variable $\xi=y/d$ and $\phi=dA(\xi)/B(\xi)$, with
+\[
+\fitformula{A=\xi^4+2.6\xi^3+4\xi^2+2.6\xi+0.3,\qquad
+ B=\xi^3+3.6\xi^2+6.2\xi+4.8.}
+\]
+We interpret all terminating decimals in the tests as exact rationals. The Hurwitz minors of $A,B$ are positive. The polynomial $\Im[A(iw)B(-iw)]/w$ in $w^2$ is positive on $[0,\infty)$ by the sign test in \S{}11. Thus $A+uB$ cannot acquire an imaginary root for $u\ge0$, including at zero where the constant term is positive. Its degree stays fixed, so every root remains in the open left half-plane. This proves admissibility.
+
+For $u=t/d$, $r=q/d=(1/3+x^2)/(\alpha x)$ define
+\[
+\fitformula{F(u,r)=2u\left\|\frac{(u-r)B+A-(\xi-1)B}{A+uB}\right\|_2^2,\qquad
+ K(u,r)=\frac{F(u,r)-F(r,r)-(u-r)\partial_1F(r,r)}{(u-r)^2}.}
+\]
+The norm uses frequency in $\xi$ and the diagonal singularity is removable. The fraction times $t$ equals $R_t$, so $H(t)=d^2F(u,r)$. Since $\int(u-r)d\nu=0$, \S{}5 implies
+\[
+\fitformula{B_x:=x\left(\frac{2(\alpha-x)}{\theta}+2(\alpha-x)^3\right)
+ \le\alpha^2F(r,r)+\frac{V}{g^2x^2}\sup_{u\ge0} K(u,r).}
+\]
+The supremum is finite and at least one, since $K$ tends to one at infinity. For a coefficient $c$ consider the sufficient comparison
+\[
+\fitformula{\mathcal G_c(x,u)=B_x-\alpha^2F(r,r)-x(c-x)K(u,r)\ge0
+ \quad(0<x<c,\ u\ge0).}
+\]
+Taking the supremum yields $V\ge g^2x^3(c-x)$. For $x\ge c$ that inequality is automatic.
+
+\subsection*{The best coefficient for this comparison}
+
+\textbf{Proposition 6.} With $\alpha,\theta,A,B$ and the pointwise comparison fixed as above, the largest admissible $c$ is
+\[
+\fitformula{c_{\rm test}=\frac{n_0}{\max_{u\ge0}D_\infty(u)},\qquad
+ n_0=\frac{2\alpha}{\theta}+\left(2-3\frac{22253}{11680}\right)\alpha^3 ,}
+\]
+where
+\[
+\fitformula{D_\infty(u)=\frac{70080u^4+188428u^3+229311u^2+155051u}
+ {70080u^4+118348u^3+138995u^2+81250u+4563}.}
+\]
+
+\textbf{Necessity.} The exact inner products in \S{}11 give $rF(r,r)\to22253/11680$ and $K(u,r)\to D_\infty(u)$ at each fixed $u$ as $r\to\infty$. Dividing $\mathcal G_c$ by $x$ and taking $x\downarrow0$ therefore gives $n_0-cD_\infty(u)\ge0$. The numerator of $D_\infty'$ has descending signs $-,-,-,-,-,+,+$. There is a unique positive root, between $0.46754079710$ and $0.46754079711$. Substituting the bracket endpoints separately in the increasing numerator and denominator gives $0.2001456494<c_{\rm test}<0.2001456496$.
+
+\textbf{Sufficiency.} Set $c_+=0.200147$. Write $\mathcal G_c/x=N_c/E$ after cancellation, orienting $E$ positive at $(x,u)=(1/10,1)$. The degrees in $x$ are $19,16$. The numerator is affine in $c$ and the denominator independent of $c$. For each polynomial of degree $j$ substitute $x=c_+v/(1+v)$ and multiply by $((1+v)/c_+)^j$. Every coefficient in $v$ of the denominator, and every positive-degree coefficient of the numerator, is positive for $u\ge0$. To verify this, check $c=1/5,c_+$ and apply the quartic test of \S{}11 with cut $187/400$ to each coefficient. Affinity covers the interval between them.
+
+The omitted constant term has the sign of $n_0-cD_\infty(u)$ by the exact identity $N_c(0,u)=E(0,u)(n_0-cD_\infty(u))$. This term is nonnegative at $c=c_{\rm test}$. All remaining terms give strict positivity when $v>0$. This proves the proposition.
+
+\textbf{What this explains.} For a short rational replacement one can use $10007/50000=0.20014$. Even allowing any valid matrix threshold in Lemma 5, evaluation at $m=211/250$ forces $\theta\ge R(211/250)$. Using this in the necessary inequality at $u=47/100$ gives $c<0.2002$. Thus a substantial improvement requires changing something beyond the matrix threshold. This argument only limits the stated comparison. It does not cap the best coefficient for actual laminates.
+
+
+\subsection*{An independent bound from three comparisons}
+
+There is room to improve the preceding comparison by allowing $P_0$ a nonzero residual at spectral parameter zero. We give an independent proof of $Y\ge(23/100)X^{3/2}$. This is weaker than the tree bound and illustrates how to go beyond Proposition 6. With $\theta=717/500$, $p=g/3-a$ and $0<a<g/3$, the two preceding sections give
+\[
+\fitformula{2ag\delta/\theta+2a^3\le2\int\|R_t\|_2^2\,d\omega(t).}
+\]
+
+It suffices to treat $0<x<c_0=23/100$, since otherwise $V\ge0$ suffices. Choose the row containing $x$ in $[L,U]$. \textbf{Every entry in the table is divided by 100}, including the two endpoints.
+
+\[
+\fitformula{\begin{array}{rr|r|rr|rr|rrr}
+ L&U&\alpha&r_1&r_2&j_1&j_2&b_0&b_1&b_2\\ \hline
+ 0&4&43&73&-34&234&157&500&611&385\\
+ 4&11&44&62&-45&250&183&534&648&430\\
+ 11&23&48&41&-70&348&251&644&837&599
+\end{array}}
+\]
+
+Set $d=\alpha gx$, $a=gx(\alpha-x)>0$, $r=q/d=(1/3+x^2)/(\alpha x)>3$ and $\xi=y/d$. Then $p=d(r-1)$. Define
+
+\[
+\fitformula{\begin{aligned}
+ B&=\xi^3+b_2\xi^2+b_1\xi+b_0,\\
+ C&=\xi^3+(b_2-1)\xi^2+(b_1-b_2+j_2)\xi+b_0-b_1+j_1,\\
+ D&=r_1+r_2\xi,\\
+ \phi&=d\,\xi C/B,\qquad P_0=d(\xi+r-1+rD/C).
+\end{aligned}}
+\]
+
+The exact checks below show that $B,C$ and $(\xi+r-1)C+rD$ are Hurwitz, and $\Re[C(iw)B(-iw)]>0$ for all real $w$. Thus $\xi C+uB$ has no imaginary root for $u>0$. Indeed the imaginary part after multiplication by $B(-iw)$ is nonzero when $w\ne0$, and the constant term is positive. At $u=0$ the simple root at zero moves left with derivative $-B(0)/C(0)<0$. The others start in the open left half-plane. By continuity and constant degree all roots remain there for every $u>0$. This proves the required admissibility.
+
+For $u=t/d$, write $R_t=dN_u/T_u$ with
+
+\[
+\fitformula{T_u=\xi C+uB,\qquad
+ N_u=u[(u-r)B+\xi C-(\xi-1)B]+r\xi D .}
+\]
+
+Use the frequency variable of $\xi$ to set
+
+\[
+\fitformula{F(u,r)=2\|N_u/T_u\|_2^2,\qquad M(r)=2\|rD/C\|_2^2,\qquad
+ H(u,r)=\frac{F(u,r)-M(r)}{u}.}
+\]
+
+In particular $F(0,r)=M(r)$ after cancellation. The rational formula for $F$ from positive $u$ has that same limit. Define
+
+\[
+\fitformula{H_0=H(r,r),\qquad
+ K(u,r)=\frac{H(u,r)-H_0-(u-r)\partial_1H(r,r)}{(u-r)^2}.}
+\]
+
+All removable singularities are filled by continuity. The function $K$ tends to one as $u$ tends to infinity and has a finite supremum $S(r)\ge1$ on $u\ge0$. Frequency scaling gives $2\|R_t\|_2^2=d^3 F(u,r)$. Thus the right side of the integral estimate is $3d^3 M+gd^2\int H\,d\nu$. The first term retains the entire mass of $\omega$, including any atom at zero. Centering at $r$ and dividing the inequality by $g^3x^3$ yields
+
+\[
+\fitformula{\frac{2(\alpha-x)}{\theta}+2(\alpha-x)^3
+ \le 3\alpha^3 M+\frac{\alpha^2}{x}H_0
+       +\frac{V}{g^2x^3}S(r).}
+\]
+
+The exact calculation below proves for all $u\ge0$ in the indicated intervals
+
+\[
+\fitformula{\frac{2(\alpha-x)}{\theta}+2(\alpha-x)^3
+ -3\alpha^3 M-\frac{\alpha^2}{x}H_0-(c_0-x)K(u,r)>0.}
+\]
+
+Taking a supremum in the term with $K$ gives $V\ge g^2 x^3(c_0-x)$ as claimed. Weak limits follow since the first two moments are continuous on probability measures supported on $[0,1]$.
+
+\subsection*{Checking the three comparisons}
+
+The function \texttt{check\_three\_transfers} verifies the finite calculations below with rational arithmetic.
+
+\textbf{Stability.} For a monic polynomial with descending coefficients $p_0,\ldots,p_m$, take the leading minors of $(p_{2j-i+1})_{0\le i,j<m}$, treating out-of-range coefficients as zero. Their coefficients in $r-3$ are strictly positive for each of the three Hurwitz tests in each row. The cubic in $w^2$ from $\Re[C(iw)B(-iw)]$ is positive at zero and has no positive root. The matrix threshold is checked in the same way after writing $t=1/2+v$.
+
+\textbf{Squared norms.} For a monic stable denominator $T$ of degree $m$ and numerator coefficient column $n$ in increasing order, let $A$ have superdiagonal ones and last row the negatives of the nonleading denominator coefficients in increasing order. Put $e=e_m$. Then $(\xi I-A)^{-1}e=(1,\xi,\ldots,\xi^{m-1})^\top/T$. By the Plancherel identity applied to the impulse response $n^\top\exp(As)e$ on $s\ge0$, twice the squared norm is $n^\top Qn$ where $AQ+QA^\top=-2ee^\top$. The script supplies and checks this identity for the quartic and cubic denominators. It verifies $F(0,r)=M(r)$, cancellation in $H$ and $K$, and $\lim_{u\to\infty}K=1$. The reduced denominators have positive coefficients in $u$ for $r\ge3$, checked by univariate root counts.
+
+\textbf{Sign on each interval.} Substitute $r=(1/3+x^2)/(\alpha x)$ into the certified difference above and cancel. Normalize the denominator sign to be positive at $(x,u)=(U,0)$. In every row, numerator and denominator have respective bidegrees $(15,3)$ and $(12,3)$ in $(x,u)$. For each polynomial $P$ of degree $m$ in $x$, form
+
+\[
+\fitformula{(1+v)^m P\left(\frac{L+Uv}{1+v},u\right).}
+\]
+
+Each of its $m+1$ coefficients in $v$ is positive at $u=0$ and has no root on the positive half-axis, as checked by exact real-root counting. This proves positivity on the whole rectangle $[L,U]\times[0,\infty)$, with the leading coefficient covering $x=U$. The first row uses the continuous extension of the canceled expression at $x=0$.
+
+\section{Exact minimization for repeated coatings}
+
+We now prove Theorem 2. The proof uses only fourth-order expansions and the lamination formula. It is independent of the determinant inequality.
+
+\subsection*{Construction of the class}
+
+Start with pure $z$. A coating retains a share $(v-d)/v$ of a material of variable-phase fraction $v$ and laminates it with phase $1$ in direction $n$, where $0<d<v$. Thus the new fraction is $v-d$. A block consists of any finite sequence of such coatings followed by trace isotropization as specified below. The normals need not be orthogonal. Between blocks one may mix any two completed constructions of the same fraction by one lamination, in any positive shares and direction. Repeat these operations finitely many times.
+
+With $h=z-1$, call a tensor scalar through order four if $K=sI+O(h^5)$. For a scalar core of fraction $v$ put $\mathcal A=v/(s-1)$ and $g_0=1-v$. Section 2 gives
+\[
+\fitformula{\mathcal A=h^{-1}+g_0/3-Xh/3+Yh^2/3+O(h^3).}
+\]
+Here $X,Y$ are computed at the current fraction. For pure $z$ set $X=Y=0$.
+
+For $M=K-I$ and retention $\eta=(v-d)/v$, the split formula gives
+\[
+\fitformula{K'-I=\eta\left(M-\frac{(1-\eta)Mnn^\top M}{1+(1-\eta)n^\top Mn}\right).}
+\]
+Inversion yields $(v-d)(K'-I)^{-1}=v(K-I)^{-1}+dnn^\top$. These identities hold for sufficiently small nonzero $h$, which suffices for the expansions. For a block let $B=\sum dnn^\top$, with eigenvalues $b_1,b_2,b_3\ge0$ and $D=\sum b_i$. In its eigenbasis the three diagonal entries before isotropization for a scalar core are $1+(v-D)/(\mathcal A+b_i)$.
+
+First average equally with a copy exchanging axes 1 and 2, normal to axis 3. Relabel the result as $(N,T,T)$. Mix it with its first-two-axis exchange in shares $1/3,2/3$, normal to axis 3. Mix the result equally with its last-two-axis exchange, normal to axis 1. Every pair shares its normal column, so the averages are arithmetic. The result is the scalar trace average. Axes may be exchanged by signed rotations. The first average may be omitted if two entries are already equal.
+
+The same operations on a core scalar through order four have this effect through order four. Indeed the direct split formula is analytic in the input tensors near $I$, with denominator equal to one at $h=0$. Replacing an input by its scalar representative changes the output by $O(h^5)$. This also shows that the rule is well-defined for a repeated eigenvalue of $B$ to the required order.
+
+\subsection*{What one block contributes}
+
+Let $\bar b=D/3$, $\sigma=\sum_i(b_i-\bar b)^2$ and $\ell=\sum_i b_i(b_i-\bar b)^2$. For a scalar input the reciprocal of the averaged response gives
+\[
+\fitformula{\mathcal A'=\left(\frac13\sum_i\frac1{\mathcal A+b_i}\right)^{-1}
+ =\mathcal A+\bar b-\frac{\sigma}{3\mathcal A}+\frac{\ell}{3\mathcal A^2}
+ +O(\mathcal A^{-3}).}
+\]
+The expansion through $h^2$ applies also to cores scalar through order four. Matching terms yields
+\[
+\fitformula{X'=X+\sigma,\qquad Y'=Y+g_0\sigma/3+\ell .}
+\]
+
+At an equal-fraction split the two inputs agree through $h^2$, because the first two scalar coefficients are $v$ and $-v(1-v)/3$. The rank-one correction to the arithmetic mean is quadratic in their difference, hence $O(h^6)$. The output is scalar through order four. Its $X,Y$ are the weighted means of the inputs' $X,Y$, since these are affine functions of the third and fourth response coefficients for fixed $v$.
+
+\subsection*{A block inequality}
+
+For any $w\ge0$ we claim
+\[
+\fitformula{\sqrt6(\ell+Dw/3)\ \ge\ (\sigma+w)^{3/2}-w^{3/2}.}
+\]
+This is immediate for $\sigma=0$. Otherwise $D\ge\sqrt{3\sigma/2}$ since $\sum b_i^2\le D^2$. Direct expansion gives
+\[
+\fitformula{\ell=\tfrac56D\sigma-D^3/9+3b_1b_2b_3
+      =D\sigma/3+\sum_i(b_i-\bar b)^3.}
+\]
+The last sum has absolute value at most $\sigma^{3/2}/\sqrt6$ because $\sigma^3-6(\sum_i(b_i-\bar b)^3)^2=2\prod_{i<j}(b_i-b_j)^2$. For $D\ge\sqrt{6\sigma}$ the second expression therefore gives an increasing lower bound on $\ell+Dw/3$. Between $\sqrt{3\sigma/2}$ and $\sqrt{6\sigma}$ discard the nonnegative product in the first expression. The resulting bound is concave in $D$, so it is at least its smaller endpoint value.
+
+After multiplying by $\sqrt6/\sigma^{3/2}$ the two endpoint values are $2+t$ and $1+2t$, with $t=w/\sigma$. Each is at least $(1+t)^{3/2}-t^{3/2}$ where it is the smaller. On $0\le t\le1$ the excess of $1+2t$ over this expression starts at zero and increases, since $\sqrt{1+t}-\sqrt t\le1$. On $t\ge1$ the excess of $2+t$ is positive at one and increases, since $\sqrt{1+t}-\sqrt t\le\sqrt2-1$. The inequality is strict for $\sigma w>0$.
+
+\subsection*{Summing the blocks}
+
+At each equal-fraction split choose a child with its mixing probability. On each resulting path list the blocks from the pure phase outwards. The sum of preceding $D_i$ at any block is its incoming $g_0$, independently of choices below it, because equal-fraction splits preserve that fraction. By the recurrences, with $w_i=\sum_{j>i}\sigma_j$,
+\[
+\fitformula{X=\mathbb E\sum_i\sigma_i,\qquad
+ Y=\mathbb E\sum_i(\ell_i+D_iw_i/3).}
+\]
+The block inequality telescopes on each path. Jensen's inequality gives $\sqrt6Y\ge\mathbb E(\sum_i\sigma_i)^{3/2}\ge X^{3/2}$. This proves the lower bound. For nonzero $X$, equality requires equal path totals and, on each positive-probability path, a first block with eigenvalues $(D/2,D/2,0)$ up to permutation, followed only by scalar blocks. Here blocks of zero size are ignored. Indeed two nonscalar blocks give strictness, as does a positive scalar block before a nonscalar one. At $w=0$ the minimizing endpoint is $D=\sqrt{6\sigma}$ and equality requires $b_1b_2b_3=0$, hence two equal nonzero entries.
+
+\subsection*{Seven stages suffice for equality}
+
+Choose $0<a\le g/3$. Remove $3a/2$ on each of two orthogonal axes starting from pure $z$. The fraction is $v=1-3a$ and the conductivities are $T,T,N$ with $T=1+vh/(1+3ah/2)$ and $N=1+vh$. Two rotation averages suffice. Then remove $g/3-a$ along each of three orthogonal axes. The last block is already scalar. Omit it at $a=g/3$. All retentions are positive.
+
+The exact scalar response satisfies
+\[
+\fitformula{\frac{f}{s-1}=\frac{v}{(2T+N)/3-1}+g/3-a
+ =\frac1h+\frac g3-\frac{a^2h}{2+ah}.}
+\]
+It follows that $\delta=3a^2/(2g)$ and $V=3a^3/(4g)-9a^4/(4g^2)$. This covers the entire asserted interval and gives equality. Together with \S{}3 it proves the claimed order at fixed $f$.
+
+\section{Mixing anisotropic branches before isotropization}
+
+The timing of the rotation averages matters. Two diagonal cores can share a normal entry even when their tangential entries differ. This allows one to mix the cores arithmetically and then coat just one of the two tangential directions. Isotropizing each core first would erase this choice.
+
+\subsection*{A short counterexample}
+
+Fix $0<t\le g/12$. Starting from pure $z$, coat one copy by $5t$ along axis 1 and another by $5t$ along axis 2, in the convention of \S{}7. Mix them in shares $4/5,1/5$ normal to axis 3. Their normal entries agree. Coat the result by $t$ along axis 1 and then by $6t$ along axis 3. Write $v=1-12t$ for the final fraction and $s_c$ for the normalized trace. With $h=z-1$ put
+
+\[
+\fitformula{P=\frac{h}{1+5th},\qquad L=\frac{4P+h}{5},\qquad J=\frac{P+4h}{5}.}
+\]
+
+The three entries of $(K-I)/(1-5t)$ just after mixing are $L,J,h$. The coating identity gives
+
+\[
+\fitformula{\frac{3(s_c-1)}v=\frac{L}{1+tL}+J+\frac{h}{1+6th},\qquad
+ \frac{v}{s_c-1}=\frac1h+4t-\frac{22}3t^2h+14t^3h^2+O(h^3).}
+\]
+
+Isotropize by the exact diagonal averages of \S{}7. If $g>12t$, coat by $(g-12t)/3$ along each axis. The inverse response increases by this constant, leaving both $X$ and $Y$ unchanged. We obtain
+
+\[
+\fitformula{X=22t^2,\qquad Y=42t^3,\qquad X^3-6Y^2=64t^6>0.}
+\]
+
+Thus $Y/X^{3/2}=42/22^{3/2}<1/\sqrt6$. As $t$ varies this holds at every prescribed $0<\delta\le11g/72$. All normals are coordinate axes and the two mixed cores have the same fraction. The departure from \S{}7 is the use of anisotropic inputs to the split.
+
+\subsection*{Two quantities that propagate through a diagonal tree}
+
+We now prove Theorem 3. Fix an integer $n\ge2$ and a unit $\rho>0$ with $6n\rho\le g$. First construct a diagonal tensor at fraction $1-6n\rho$. In describing its subtrees, write the inverse entries at local fraction $v$ as
+
+\[
+\fitformula{\frac{v}{K_i-1}=h^{-1}+\rho b_i-\rho^2 C_i h+\rho^3 D_i h^2+O(h^3),
+ \qquad v=1-\rho\sum_i b_i .}
+\]
+
+Here $K_i$ is the conductivity in direction $i$. The vector $b$ records the second-order coefficients in units of $\rho$. We specify nodes from the root towards the leaves, then perform the physical laminations in reverse order. At a node choose an auxiliary vector $p$ with $\sum_i p_i=\sum_i b_i$ and set $m=b-p$. Use the local quantities
+
+\[
+\fitformula{U=\sum_i(m_i^2+C_i),\qquad
+ W_*=\sum_i(b_i m_i^2+2m_i C_i+D_i).}
+\]
+
+At the root we prescribe $p=b=(2n,2n,2n)$. The trace then gives $X=\rho^2U$ and $Y=\rho^3W_*$. Indeed, with $M_i=b_i^2+C_i$ and $R_i=b_i^3+2b_i C_i+D_i$, inversion gives
+
+\[
+\fitformula{(K_i-1)/v=h-\rho b_i h^2+\rho^2 M_i h^3-\rho^3 R_i h^4+O(h^5).}
+\]
+
+Averaging these series when all $b_i$ coincide and inverting proves the assertion. At a general node the summands in $U,W_*$ are $M_i-2p_i b_i+p_i^2$ and $R_i-2p_iM_i+p_i^2 b_i$.
+
+\textbf{Coating.} To pass inwards through a coat of size $d$ in units of $\rho$, subtract $d$ from $b_j$ and $p_j$ along the chosen axis $j$, with $0\le d\le b_j$. This fixes $m$. In the physical construction, retain the inner material in proportion $v/(v+\rho d)$ and laminate with phase $1$. Section 7 shows that $C,D$ are unchanged, so restoring the coat preserves $U$ and adds $d m_j^2$ to $W_*$. Omit zero coats.
+
+\textbf{Splitting.} Keep $p$ fixed in both children. Require the same $\sum_i b_i$ and the same normal coefficient $b_k$, with the prescribed parent $b$ their weighted mean. The normal conductivities differ by $O(h^3)$, so the harmonic correction is $O(h^6)$. Tangential entries average exactly. Thus $b_i,M_i,R_i$ average, and so do $U,W_*$. A pure $z$ leaf has $b=C=D=0$. We omit children of weight zero throughout.
+
+\subsection*{The first part of the construction}
+
+Use a nonnegative integer vector $a$ and a distinguished index $i$. With $S=\sum_j a_j$ and $e_i$ the corresponding coordinate vector, set
+
+\[
+\fitformula{p_j=2n-2a_j,\qquad m=a-Se_i,\qquad b=p+m .}
+\]
+
+Begin at $a=0$ with any distinguished index. For one increment choose $j\ne i$ and pass inwards through a coat of size 2 on axis $j$. Increase $a_j$ by one. At this new $a$, take the two children distinguished by $i$ and $j$ in shares $S/(S+1)$ and $1/(S+1)$, where $S$ is the old sum. Use the remaining axis as normal. The new $p$ agrees with that after removing the coat. The weighted mean of the children's $m$ is
+
+\[
+\fitformula{a+e_j-\frac{S}{S+1}(S+1)e_i-\frac1{S+1}(S+1)e_j=a-Se_i.}
+\]
+
+The normal coordinate is common. This verifies the splitting rule, including the deterministic first increment.
+
+At the start of each round the entries of $a$ are $M,t,t$ in some order, with $M\ge t$ and $M+t\le n$. If $M+t=n$, use the boundary construction below. Otherwise, when $M>t$ and the distinguished coordinate is the largest, increment the two smaller coordinates successively in a fixed order. The second is still available in each child after the first increment. In all other cases increment one largest nondistinguished coordinate, resolving ties arbitrarily.
+
+A round changes $(M,t,t)$ into either $(M,t+1,t+1)$ or $(M+1,t,t)$ up to order. Thus $M+t$ increases by one, and the boundary is reached after $n$ rounds. Throughout, the sum of any two distinct coordinates of $a$ is at most $n$, including between the two increments of a round. It follows that $b_i=2n-a_i-S\ge0$ and that $b_j=2n-a_j$ for $j\ne i$ is sufficient for each prescribed coat. All fractions are positive since $\rho\sum b_j$ starts at $6n\rho\le g<1$ and only decreases or stays constant along a path.
+
+\subsection*{Completing the tree on two axes}
+
+At the boundary label the axes so that $a=(n-t,t,t)$ and, if the first axis is not distinguished, the second is. Choose any largest axis first in case of ties. Set $r=n-2t$. The two possible states and the vector $\widehat b$ to which we reduce $b$ by passing inwards through coats are
+
+\[
+\fitformula{\begin{array}{c|c|c|c}
+ i&m& b &\widehat b\\ \hline
+ 1&(-2t,t,t)&(0,2n-t,2n-t)&(0,r,r)\\
+ 2&(n-t,-n,t)&(n+t,r,2n-t)&(0,r,2n-t).
+\end{array}}
+\]
+
+These reductions are coordinatewise nonnegative and leave $m$ unchanged. The remaining two entries of $\widehat b$, in decreasing order, are $K,r$. In the next recursion call their axes $u,w$, and call the exhausted axis $k$.
+
+If $r=0$, a single coat of size $K$ on axis $u$ applied to pure $z$ suffices, with the convention for zero coats. Otherwise pass inwards through a coat of size 1 on $u$. Split normally to $k$ into children with entries $(K,r-1)$ and $(r-1,K)$ on $(u,w)$, with respective shares
+
+\[
+\fitformula{\frac{K-r}{K-r+1},\qquad \frac1{K-r+1}.}
+\]
+
+Their average is $(K-1,r)$ as required. Recurse with the larger entry first in each child. The smaller entry decreases by one at every step. This completes the physical specification of a finite tree.
+
+In this two-axis construction $C_k=D_k=0$ and
+
+\[
+\fitformula{\begin{aligned}
+ C_u=C_w&=Kr-\tfrac12r(r+1),\\
+ D_u+D_w&=K(K-1)r+\tfrac12r(r+1)-\tfrac16r(r+1)(2r+1).
+ \end{aligned}}
+\]
+
+To see this, start at $r=0$ where all four coefficients vanish. At the next split the child tensors are exchanged copies. Averaging $M$ adds the variance $K-r$ to each common $C$ entry. In the sum of the two $R$ entries the change in the cubic terms from children to parent is determined by
+
+\[
+\fitformula{K^3+(r-1)^3-(K-1)^3-r^3=3(K+r-1)(K-r).}
+\]
+
+The increase in the terms $2b_i C_i$ accounts for $2(K+r-1)(K-r)$, leaving $(K+r-1)(K-r)$ as the increase in $D_u+D_w$. Restoring the unit coat leaves $C,D$ unchanged. Summing the increments proves the formulas. The coats between $\widehat b$ and $b$ also preserve them.
+
+\subsection*{Evaluation at the root}
+
+At every state of the first part, including its boundary, we claim
+
+\[
+\fitformula{\begin{aligned}
+ U&=3n(n-1)+\sum_j(-2a_j^2+2a_j+4a_jm_j),\\
+ W_*-nU&=-n^3+n+\sum_j\left[\tfrac23(a_j^3-a_j)-2a_j^2m_j\right].
+\end{aligned}}
+\]
+
+At the boundary put $C=C_u$ and $D=D_u+D_w$ from the two-axis formulas. Then $U=\sum m_j^2+2C$ and $W_*=\sum b_j m_j^2-2m_1 C+D$. Substitution of the two rows with $K=r$ and $K=2n-t$ respectively gives the displayed identities. For example, $U$ reduces to $n^2-4nt-n+10t^2+2t$ in the first row and $5n^2-8nt-n+2t^2+2t$ in the second.
+
+For the induction, the right sides are affine in $m$ at fixed $a$, so we may replace the two children's $m$ by their mean. Increasing $a_j$ by one with $m$ fixed and $m_j=a_j$ leaves the first expression unchanged and decreases the second by $2m_j^2$. Restoring the coat of size 2 adds precisely $2m_j^2$ to $W_*$. This proves the identities backwards through each increment, including both increments of a two-step round.
+
+At $a=m=0$ the root values are $U=3n(n-1)$ and $W_*=n(n-1)(2n-1)$. Isotropize the tensor and add three coats, each of size $(g-6n\rho)/3$ in physical units. As in the short example these preserve $X,Y$. We conclude that
+
+\[
+\fitformula{X=3n(n-1)\rho^2,\qquad Y=n(n-1)(2n-1)\rho^3,\qquad
+ \frac{Y^2}{X^3}=\frac4{27}+\frac1{27n(n-1)} .}
+\]
+
+\subsection*{Holding both the fraction and the mean fixed}
+
+Choose $\rho=\sqrt{g\delta/[3n(n-1)]}$. The condition $6n\rho\le g$ becomes $\delta\le g(n-1)/(12n)$. This proves Theorem 3. For any fixed $0<\delta<g/12$, every sufficiently large $n$ is admissible. Writing $V_{\inf}(f,\delta)$ for the infimum over finite laminates at these prescribed values gives
+
+\[
+\fitformula{V_{\inf}(f,\delta)\ \le\ \sqrt g\,\delta^{3/2}
+ \left(\frac{2}{3\sqrt3}-\sqrt{\delta/g}\right).}
+\]
+
+The right side is a limit of achieved variances. Compactness of probability measures on $[0,1]$ and continuity of the first two moments give a weak spectral limit with this variance. At $\delta=g/12$ one can take $\rho=g/(6n)$ and let the mean approach its target. This last assertion concerns the weak closure. It gives no finite tree at that precise shift with the limiting ratio.
+
+\section{Two readings at equal fractions}
+
+For $f=g=1/2$ put $C=4321/16250$ and define Bogdan's score [2] by
+\[
+\fitformula{S=\frac{841s(25)/25+10201s(1/25)}{16900}.}
+\]
+Substitution in \S{}2 gives $C-S=\int D(t)d\nu(t)$ where
+\[
+\fitformula{D(t)=\frac{24}{325}\frac{(t-1/5)^2}{(t+1/24)(25/24-t)} .}
+\]
+
+\textbf{Theorem 7.} For hierarchical laminates at half volume and limits of their two readings as the fraction tends to one half,
+\[
+\fitformula{S<\frac{863823}{3250000}.}
+\]
+This is the version 1 threshold. It concerns the normalized trace and does not require isotropy. For comparison, [2, \S{}4] reports an upper bound just below $0.2659042923076924$ and an explicit laminate with $0.26548649548<S<0.26548649549$. The remaining gap to that reported trial is about $0.0003052$. Theorem 7 alone gives no example of a periodic material above the threshold.
+
+\textbf{Proof.} Let $d=0.058545$, $p=0.182126-d$, $k=2.626$, $L=11.095$ and $b=1/2-3p$. Thus $Lb=1.434106415>717/500$. In ascending powers of $\xi=y/d$ use the following coefficient lists.
+\[
+\fitformula{\begin{aligned}
+ A&=(.000581,.029315,.367436,.99596,1.619438,1.431348,1),\\
+ B&=(.015543,.549362,1.717361,3.037562,3.368192,2.431348,1),\\
+ R&=(-.002035,-.212059,-.448697,-.438454,-.394352,-.082279).
+\end{aligned}}
+\]
+Set $\phi=d\xi A/B$ and $P_0=d(\xi+p/d+R/B)$. The script verifies the Hurwitz conditions for $A,B,(\xi+p/d)B+R$, and $\Re[A(iw)B(-iw)]>0$. Thus $\xi A+\tau B$ has no imaginary root for $\tau>0$. The root at zero for $\tau=0$ moves left with derivative $-B(0)/A(0)$. Continuity and the fixed leading coefficient prove stability for all $\tau>0$.
+
+For $\tau=t/d$ the transfer in \S{}4 is $R_t=d(g_1+\tau g_2)$ where
+\[
+\fitformula{g_1=R/B,\qquad
+ g_2=\frac{\xi(A-B)+(\tau-p/d)B-R}{\xi A+\tau B}.}
+\]
+Compute $E=\|g_1\|_2^2$, $J=\langle g_1,g_2\rangle_2$ and $M=\tau\|g_2\|_2^2$ in $\xi$ for positive $t$. After cancellation $J,M$ extend to zero. Frequency scaling gives $\|R_0\|_2^2=d^3E$ and $(\|R_t\|_2^2-\|R_0\|_2^2)/t=d^2(M+2J)$. Sections 4 and 5 imply $\int F_*\,d\nu\le0$, with
+\[
+\fitformula{F_*(t)=3p^2-p+t/2-b^2/3+Lb^3/9
+       -L\{9d^3E+3d^2(M+2J)/2\}.}
+\]
+The sign test in \S{}11 gives
+\[
+\fitformula{\Psi(t)=D(t)+\frac{24}{325k}F_*(t)-116\cdot10^{-6}>0
+ \qquad (0\le t\le1).}
+\]
+Integration yields $C-S\ge116\cdot10^{-6}+\min\Psi$. The strictly positive margin is independent of the tree.
+
+\subsection*{Limits}
+
+On $[0,1]$ the first two moments are continuous under weak convergence. Thus Theorems 1 and 2 extend to weak limits of the corresponding classes with fractions tending to $f\in(0,1)$. Conversely, pointwise convergence of $s$ at all positive contrasts and convergence of the fractions to $f\in(0,1)$ determine a unique weak limit. Compactness supplies subsequences. The representation in \S{}2 determines each limit's moments by expansion at one, and polynomial density gives uniqueness.
+
+For two readings alone we explicitly require fractions tending to one half. In $F_*$ replace $-p+t/2$ by $-2pg+gt$, take $b=g-3p$ and replace $3/2$ multiplying $d^2$ by $3g$. The strict matrix threshold persists, and these functions converge uniformly. The expression for $C-S$ from \S{}2 also gives a uniformly convergent family of kernels since the two denominators stay positive on $[0,1]$. Thus for all sufficiently close fractions the margin is at least half the original minimum. No full response convergence is required.
+
+\section{Periodic cells and an exact spectral relaxation}
+
+\subsection*{A transverse slice bound}
+
+Consider a measurable two-phase geometry on the unit three-torus with $f=1/2$. For axis $i$, let $\rho_i(r)$ be the integral of $\chi$ over the unit square perpendicular to $e_i$ with $x_i=r$. Suppose a measurable set $E_i\subset[0,1)$ of length $0<w<1$ satisfies $\alpha_i=w^{-1}\int_{E_i}\rho_i\le a<1/2$. The sets may differ between axes. Set $p_*=(1/2-wa)/(1-w)\le1$. For $\lambda>0$ put
+\[
+\fitformula{H=\left(\frac{w}{1+a/\lambda}+\frac{1-w}{1+p_*/\lambda}\right)^{-1},
+ \qquad A=\frac{H}{1+a/\lambda},\qquad B=\frac{H}{1+p_*/\lambda}.}
+\]
+Take $h_i=A$ on $E_i$ and $B$ elsewhere. Since $wA+(1-w)B=1$, the Lipschitz potential $\psi_i(x)=\int_0^{x_i}(h_i(r)-1)\,dr$ is periodic. Its trial field $e_i+\nabla\psi_i=h_i(x_i)e_i$ has the prescribed mean. The Dirichlet principle at contrast $1+1/\lambda$ and Fubini's theorem give
+\[
+\fitformula{K_{ii}\le\int_0^1 (1+\rho_i/\lambda)h_i^2\,dr
+      =H-\frac{w(a-\alpha_i)}{\lambda}(A^2-B^2)\le H .}
+\]
+For the equality substitute the complementary average $(1/2-w\alpha_i)/(1-w)$ and subtract the energy at $\alpha_i=a$. The sign follows from $p_*>a$, so $A>B>0$. Connectivity is immaterial. If the whole profile is known, weighted Cauchy--Schwarz gives the exact minimum among these one-coordinate trial fields as $(\int_0^1(1+\rho_i/\lambda)^{-1}dr)^{-1}$.
+
+\subsection*{Which probability measures pass the test?}
+
+Write $\mu=\omega/3$, $m=\int t\,d\mu=1/6$, $v_*=wp_*+(1-w)a$ and $T_\mu(\lambda)=\int (t+\lambda)^{-1}d\mu$. Taking the average over the three axes gives
+\[
+\fitformula{T_\mu(\lambda)=2(s(1+1/\lambda)-1)\le M(\lambda)
+ =2(H-1)=\frac{\lambda+2ap_*}{\lambda(\lambda+v_*)}.}
+\]
+Set $u=1/5$, $G=576/25$, $Q(t)=1+Gt(1-t)$ and $\kappa=82944/8125$. Then
+\[
+\fitformula{C-S=\mathcal J(\mu)=\kappa\int\frac{t(t-u)^2}{Q(t)}\,d\mu.}
+\]
+
+\textbf{Proposition 8.} Take $w=0.15$, $a=0.004987$. Among all probability measures on $[0,1]$ of mean $m$ satisfying the displayed transform bound for every $\lambda>0$, the minimum of $\mathcal J$ is attained by a unique two-point measure. The minimum exceeds $0.0001160226$. Consequently these slice conditions prevent a periodic cell from reaching the threshold of Theorem 7. Attainment by a physical cell is a separate issue.
+
+\textbf{Construction of a certificate.} For $1/50\le y<1/25$ put
+\[
+\fitformula{d=\frac{2(1-25y)}{1+25y^2},\quad U=1-d,\quad W=1+yd,\quad
+ \lambda=\frac{1-U^2}{24}.}
+\]
+Here $d$ decreases from $100/101$ to zero, $0<\lambda<1/24$ and $\lambda'(y)\ne0$. At the roots $l=-1/24$, $r=25/24$ of $Q$, interpolate $l(l-u)U$ and $r(r-u)W$ by the line $bt+c$. Set
+\[
+\fitformula{R_y(t)=bt+c+kQ(t),\qquad
+ k=-\frac{b(1-\lambda M)+cM}{Q(-\lambda)M+G(1+\lambda-m)}}
+\]
+where $M=M(\lambda)$. The denominator is positive. The interpolation uses $U^2=1+\lambda/l$ and $W^2=1+\lambda/r$, so division by $Q$ gives
+\[
+\fitformula{t(t-u)^2(t+\lambda)-R_y(t)^2
+ =Q(t)\{(A+Bt)(t+\lambda)+D_0\}.}
+\]
+In this identity $D_0=-R_y(-\lambda)^2/Q(-\lambda)$, $A=(-R_y(0)^2-D_0)/\lambda$ and $B=((Gk)^2-1)/G$. Dividing and integrating yields
+\[
+\fitformula{\frac{\mathcal J(\mu)-J(y)}{\kappa}
+ =\int\frac{R_y(t)^2}{Q(t)(t+\lambda)}\,d\mu
+  +D_0[T_\mu(\lambda)-M(\lambda)],
+ \qquad J(y)=\kappa(A+Bm+D_0M).}
+\]
+Both terms on the right are nonnegative for feasible measures. This identity holds for any probability of mean $m$ even before imposing feasibility.
+
+\textbf{Choosing the parameter.} The rational function $J$ has no pole on the stated interval. Exact root counting gives one zero $y_0$ of $J'$ there. The derivative is positive at $0.039036$ and negative at $0.0390365$. Thus $y_0$ maximizes $J$ on this interval, and rounding to six decimals recovers the version 1 choice. Direct rational evaluation gives $J(0.039036)>0.0001160226$. This reconstructs a procedure for selecting the parameter independently of how it was first found.
+
+\textbf{Attainment in the relaxation.} Throughout the bracket for $y_0$, exact sign tests give $R_y(0)>0$, $R_y(m)<0$ and $R_y(1)>0$. At $y_0$ let the two roots be $t_-<m<t_+$ and let $\mu_0$ give the lower root weight $(t_+-m)/(t_+-t_-)$. Both roots are positive, so $R_{y_0}(-\lambda)\ne0$ and $D_0<0$. Polynomial division gives
+\[
+\fitformula{\int\frac{R_y(t)}{t+\lambda}\,d\mu
+ = b+kG(1+\lambda-m)+R_y(-\lambda)T_\mu(\lambda).}
+\]
+The choice of $k$ makes this expression zero when $T_\mu=M$. The left side vanishes for $\mu_0$ at $y_0$, hence its transform equals the bound at $\lambda_0=\lambda(y_0)$.
+
+To check all other contrasts, keep $\mu_0$ fixed and differentiate the exact gap identity at $y_0$. At each support point the square and its first derivative vanish. Since $J'(y_0)=0$, $D_0<0$ and $\lambda'(y_0)\ne0$, the derivatives of $T_{\mu_0}$ and $M$ agree at $\lambda_0$. Write $h=t_-+t_+$ and $j=t_-t_+$. Then $T_{\mu_0}(s)=(s+h-m)/(s^2+hs+j)$. On clearing the positive denominator $s(s+v_*)(s^2+hs+j)$, the difference $M(s)-T_{\mu_0}(s)$ has numerator
+\[
+\fitformula{(m+2ap_*-v_*)(s-\lambda_0)^2 .}
+\]
+Indeed the cubic terms cancel, the two contact conditions give the double root, and the leading coefficient is positive at the prescribed rational $w,a$. Thus $\mu_0$ is feasible for all $s>0$. Equality follows in the gap identity. Any minimizer must be supported on the same two zeros, and the mean fixes the weights. This proves Proposition 8.
+
+
+\section{Exact calculations, interpretation and scope}
+
+\subsection*{Two ways to evaluate an inner product}
+
+For stable strictly proper fractions $a/b$ and $c/e$ of monic denominator degrees $m,n$, solve the polynomial identity
+\[
+\fitformula{a(z)c(-z)=U(z)e(-z)+V(-z)b(z),\qquad \deg U<m,\quad \deg V<n .}
+\]
+The zeros of $b(z)$ and $e(-z)$ lie in opposite half-planes. Dividing by their product and integrating upwards along the imaginary axis gives the inner product by closing to the left. The product decays quadratically. The sum of the left residues is the coefficient of $z^{m-1}$ in $U$ by expansion of $U/b$ at infinity. The script obtains it by Cramer's rule.
+
+Independently realize each fraction as $C_i(zI-H_i)^{-1}b_i$, with unit superdiagonal, negated ascending denominator coefficients in the last row, last basis vector $b_i$, and padded ascending numerator coefficients $C_i$. Then
+\[
+\fitformula{H_iZ+ZH_j^\top=-b_ib_j^\top,\qquad \langle g_i,g_j\rangle_2=C_i Z C_j^\top .}
+\]
+Integration of $e^{H_it}b_ib_j^\top e^{H_j^\top t}$ over $t\ge0$ gives the unique solution, and Plancherel gives the inner product. The interior equations force alternating signs along the antidiagonals of $Z$. The script solves the remaining equations and compares the two rational answers identically.
+
+\subsection*{Positivity on unbounded and bounded intervals}
+
+For a quartic $P$ and cut $\eta>0$, strict positivity of every coefficient of $(1+w)^4P(\eta w/(1+w))$ and $P(\eta+w)$ proves $P>0$ on $[0,\infty)$. This is the test of \S{}6. For the stability tests we use the same substitution at cut $1/2$ with the corresponding degree and also count roots.
+
+For the rational function $\Psi$ in \S{}9, normalize the denominator to be positive at zero. The numerator and denominator have degrees $16$ and $14$. On a dyadic interval $[j/h,(j+1)/h]$, the degree-$m$ polynomial $P$ is positive if the coefficients of
+\[
+\fitformula{[h(1+t)]^m P\left(\frac{j+(j+1)t}{h(1+t)}\right)}
+\]
+are strictly positive. The constant and leading terms certify the endpoints. Integer bisection starting from $[0,1]$ requires 17 final intervals for the numerator and 5 for the denominator. The companion checks the endpoint list of the common refinement of these two partitions.
+
+\subsection*{Reproduction and open questions}
+
+Run \texttt{python3 verify\_laminates\_v2.py} with Python 3.12 and SymPy 1.14.0, keeping assertions enabled. The script needs no data files or network. It checks the polynomial identities behind the tree potential, the coefficient bounds, the two inner-product evaluations, coating expansions, the two-reading certificate and the slice calculation. Its separate functions distinguish a choice of parameters from the verification of a claim. The original quartic and degree-six transfers are retained as explicit inputs. The three additional transfers were selected by numerical exploration and rounded to rational data. The sign tests cover their entire parameter intervals. The historical optimization logs are unavailable. The maximization in \S{}6 and the search in \S{}10 are reproducible with these inputs fixed.
+
+The companion \texttt{check\_endpoint.py} uses only the Python standard library. Run \texttt{python3 check\_endpoint.py 22} for a separate evaluation of the finite trees in \S{}8. It propagates the four Taylor coefficients of the actual conductivities by arithmetic and harmonic means. It checks the phase fractions and the outer isotropization and coatings before comparing moments with the formulas. The main program independently verifies the small example and the polynomial identities of the induction.
+
+These finite checks supplement the analytic arguments. Theorem 3 rules out $1/\sqrt6$ for unrestricted trees, including arbitrarily close to the endpoint. A matching lower bound for the limiting family or a construction with an even smaller ratio remains to be found. The separate question of a half-volume periodic geometry reaching $S\ge863823/3250000$ is also open here. The two-point optimizer in \S{}10 satisfies the stated spectral constraints. Its construction provides no geometry.
+
+\subsection*{Version history and contributions}
+
+This paper revises \href{https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/versions/v1/}{AIRR version 1} dated 18 December 2026.
+
+\textbf{Research direction and responsibility.} Dylan Taylor selected the research direction and requested a revision addressing the concerns raised in the AIRR screening of version 1. Taylor personally reviewed the entire manuscript, including the proofs and calculations, as well as the accompanying code and results. Taylor is responsible for the scientific judgments in the paper, the decision to publish and any corrections.
+
+\textbf{Mathematical development.} OpenAI ChatGPT and Codex were used extensively throughout the research process, including in the development of the mathematical arguments. They developed the matrix inequality for arbitrary layer normals in Section 3, worked out the optimum within the coating class in Section 7 and found a counterexample outside that class. They also derived the recursive construction and limiting bound in Section 8. The sharp constant for unrestricted laminates remains open.
+
+\textbf{Research, writing and computation.} The AI tools searched the literature, drafted and revised the text and proofs, plotted the bounds from the formulas and wrote and ran the Python verification programs. The bibliographic details for reference [3] were carried over from version 1. The programs use SymPy to check symbolic identities and sign conditions and exact rational arithmetic to reconstruct finite trees. The accompanying table reports 21 cases at equal phase fractions, with construction indices from 2 through 22.
+
+\textbf{Scope of verification.} The computational tests check specific identities and finite examples. They cannot establish the claims for arbitrary trees or the limiting arguments. The program runs and AI-assisted reviews of the reasoning were internal checks. The new arguments have not undergone independent peer review.
+
+\subsection*{References}
+
+\par\noindent[1] G. W. Milton, \href{https://arxiv.org/abs/2008.03394}{Some open problems in the theory of composites}, Philosophical Transactions of the Royal Society A 379 (2021), 20200115. Problems 4 and 6.
+\par\noindent[2] P. Bogdan, \href{https://arxiv.org/abs/2611.29402v1}{On fourteen problems in the theory of composites}, arXiv 2611.29402, version 1 (2026). Section 4 and Supplement S2.7.
+\par\noindent[3] P. Bogdan, \href{https://github.com/philippbogdan/milton-composites/blob/main/papers/B/paper.pdf}{A periodic composite whose conductivity function no laminate approaches}, December 2026. Version 1 cited commit d86b313. The reference and commit identifier are reproduced from version 1 for context.
+\par\noindent[4] G. W. Milton, \href{https://gwmilton.com/TheoryCompositesNOPRINT.pdf}{The Theory of Composites}, Cambridge University Press, 2002. Chapters 9 and 18 and Figure 22.1.
+
+\IfFileExists{verify_laminates_v2.py}{
+ \clearpage
+ \section*{Appendix A. Exact verification program}
+ \small The accompanying Python source is authoritative for indentation. Long lines wrap in this listing.
+ \lstinputlisting[basicstyle=\ttfamily\scriptsize,language=Python,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,
+ commentstyle=\color{pine},keywordstyle=\bfseries\color{deep}]{verify_laminates_v2.py}
+}{}
+\IfFileExists{check_endpoint.py}{
+ \clearpage
+ \section*{Appendix B. Direct calculation on finite trees}
+ \small The accompanying Python source is authoritative for indentation. Long lines wrap in this listing.
+ \lstinputlisting[basicstyle=\ttfamily\scriptsize,language=Python,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,
+ commentstyle=\color{pine},keywordstyle=\bfseries\color{deep}]{check_endpoint.py}
+}{}
+\end{document}
