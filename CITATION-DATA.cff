@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this dataset when using the computed table. Cite the accompanying manuscript separately for the mathematical results."
+message: "Suggested citation for the replication package accompanying manuscript version 2. Please cite the preprint separately for its mathematical results."
 type: dataset
 title: "Replication data for Spectral variance in three-dimensional hierarchical laminates"
 authors:
@@ -7,4 +7,5 @@ authors:
     given-names: "Dylan"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0002-2407-2482"
-version: "2"
+doi: "10.7910/DVN/GMCAUS"
+license: "CC0-1.0"

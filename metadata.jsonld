@@ -20,5 +20,13 @@
     }
   },
   "isBasedOn": "https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/versions/v1/",
-  "creativeWorkStatus": "Preprint draft"
+  "creativeWorkStatus": "Preprint draft",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": {
+    "@type": "Dataset",
+    "@id": "https://doi.org/10.7910/DVN/GMCAUS",
+    "identifier": "10.7910/DVN/GMCAUS",
+    "name": "Replication data for Spectral variance in three-dimensional hierarchical laminates",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
 }

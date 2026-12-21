@@ -1,3 +1,5 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% CC0 applies to the code listings and previously dedicated material. See LICENSE.md.
 % Preprint, version 2, 21 December 2026. Compile with pdflatex twice.
 % The verification script in the same directory is included when present.
 \documentclass[11pt,a4paper]{article}
@@ -35,7 +37,8 @@ Independent Researcher\par
 Denver, Colorado, USA\par
 ORCID iD\enspace \href{https://orcid.org/0009-0002-2407-2482}{https://orcid.org/0009-0002-2407-2482}\par
 \smallskip
-Version 2\quad $\cdot$\quad 21 December 2026\par}
+Version 2\quad $\cdot$\quad 21 December 2026\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par
+Replication data\enspace \href{https://doi.org/10.7910/DVN/GMCAUS}{10.7910/DVN/GMCAUS}\par}
 \medskip
 \textbf{Abstract.} Consider the spectral measure of a three-dimensional hierarchical laminate with phase conductivities $z$ and $1$. Let $g$ be the volume fraction of the second phase, $V$ the variance and $\delta$ the excess of the spectral mean over $g/3$. At every fixed $0<g<1$, the infimum of $V$ has order $\delta^{3/2}$ as $\delta$ decreases to zero. A matrix inequality at each split bounds $(V+\delta^2)/(\sqrt g\,\delta^{3/2})$ from below by $\sqrt{11/162}$ for arbitrary layer normals. The sharp lower bound in a class formed by repeated coatings and isotropization is $1/\sqrt6$. Mixing anisotropic branches before isotropization can violate that bound. At every prescribed $0<\delta<g/12$, a sequence of finite laminates with isotropic effective tensors approaches $2/(3\sqrt3)$ for the same ratio. We also obtain a two-contrast exclusion test at equal fractions and solve a spectral relaxation for periodic cells with prescribed slice bounds.
 
@@ -844,6 +847,12 @@ The companion \texttt{check\_endpoint.py} uses only the Python standard library.
 
 These finite checks supplement the analytic arguments. Theorem 3 rules out $1/\sqrt6$ for unrestricted trees, including arbitrarily close to the endpoint. A matching lower bound for the limiting family or a construction with an even smaller ratio remains to be found. The separate question of a half-volume periodic geometry reaching $S\ge863823/3250000$ is also open here. The two-point optimizer in \S{}10 satisfies the stated spectral constraints. Its construction provides no geometry.
 
+\subsection*{Replication data and reuse}
+
+The companion dataset [5] contains the 21 exact results for Section 8, the programs that regenerate and check them, and the recorded verification output. Dataset DOI \href{https://doi.org/10.7910/DVN/GMCAUS}{10.7910/DVN/GMCAUS}.
+
+Dylan Taylor licenses the original material in this revision, including Figure 1, under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. When sharing it, credit Dylan Taylor, link to the license and indicate any changes. The complete replication package, including the Python listings in both appendices, is dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}. Material previously released under CC0 in version 1 retains that status.
+
 \subsection*{Version history and contributions}
 
 This paper revises \href{https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/versions/v1/}{AIRR version 1} dated 18 December 2026.
@@ -862,11 +871,12 @@ This paper revises \href{https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/v
 \par\noindent[2] P. Bogdan, \href{https://arxiv.org/abs/2611.29402v1}{On fourteen problems in the theory of composites}, arXiv 2611.29402, version 1 (2026). Section 4 and Supplement S2.7.
 \par\noindent[3] P. Bogdan, \href{https://github.com/philippbogdan/milton-composites/blob/main/papers/B/paper.pdf}{A periodic composite whose conductivity function no laminate approaches}, December 2026. Version 1 cited commit d86b313. The reference and commit identifier are reproduced from version 1 for context.
 \par\noindent[4] G. W. Milton, \href{https://gwmilton.com/TheoryCompositesNOPRINT.pdf}{The Theory of Composites}, Cambridge University Press, 2002. Chapters 9 and 18 and Figure 22.1.
+\par\noindent[5] Dylan Taylor (2026). \emph{Replication data for Spectral variance in three-dimensional hierarchical laminates}. Harvard Dataverse. \href{https://doi.org/10.7910/DVN/GMCAUS}{https://doi.org/10.7910/DVN/GMCAUS}.
 
 \IfFileExists{verify_laminates_v2.py}{
  \clearpage
  \section*{Appendix A. Exact verification program}
- \small The accompanying Python source is authoritative for indentation. Long lines wrap in this listing.
+ \small The Python listing is dedicated under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}. The accompanying Python source is authoritative for indentation. Long lines wrap in this listing.
  \lstinputlisting[basicstyle=\ttfamily\scriptsize,language=Python,columns=fullflexible,
  keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,
  commentstyle=\color{pine},keywordstyle=\bfseries\color{deep}]{verify_laminates_v2.py}
@@ -874,7 +884,7 @@ This paper revises \href{https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/v
 \IfFileExists{check_endpoint.py}{
  \clearpage
  \section*{Appendix B. Direct calculation on finite trees}
- \small The accompanying Python source is authoritative for indentation. Long lines wrap in this listing.
+ \small The Python listing is dedicated under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}. The accompanying Python source is authoritative for indentation. Long lines wrap in this listing.
  \lstinputlisting[basicstyle=\ttfamily\scriptsize,language=Python,columns=fullflexible,
  keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,
  commentstyle=\color{pine},keywordstyle=\bfseries\color{deep}]{check_endpoint.py}

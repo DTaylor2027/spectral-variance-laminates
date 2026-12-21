@@ -9,6 +9,17 @@ How small can the spectral variance of a three-dimensional hierarchical laminate
 
 Download the HTML manuscript and open it in a browser with MathML support. It includes the equations, figure and two verification programs for offline reading. The [PDF](variance-bounds.pdf) contains Figure 1 only. The [AIRR record for version 1](https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/versions/v1/) contains the earlier screening reports. The new arguments have not undergone independent peer review.
 
+## Replication data and reuse
+
+Taylor, Dylan (2026). *Replication data for Spectral variance in three-dimensional hierarchical laminates*. Harvard Dataverse. [Dataset DOI 10.7910/DVN/GMCAUS](https://doi.org/10.7910/DVN/GMCAUS).
+
+| Material | Terms |
+| --- | --- |
+| Original material in the version 2 paper, LaTeX source and Figure 1 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Entire replication package, including the scripts, embedded Python listings, table, logs and documentation | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+The DOI identifies the dataset. Use the preprint citation for the mathematical results. See [reuse and attribution](LICENSE.md) for the status of earlier CC0 material and a suggested credit line.
+
 ## Reproduce the calculations
 
 Use Python 3.12 with assertions enabled. From the repository root, run the following in a fresh virtual environment.

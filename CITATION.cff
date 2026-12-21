@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the companion preprint for the mathematical results and verification code."
+message: "Please cite the preprint for the mathematical results. The replication package has a separate DOI, 10.7910/DVN/GMCAUS."
 type: software
 title: "Verification programs for Spectral variance in three-dimensional hierarchical laminates"
 authors:
@@ -8,7 +8,9 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0002-2407-2482"
 version: "2"
+license: "CC0-1.0"
 preferred-citation:
+  license: "CC-BY-4.0"
   type: unpublished
   title: "Spectral variance in three-dimensional hierarchical laminates"
   authors:
