@@ -2,31 +2,25 @@
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
   "name": "Spectral variance in three-dimensional hierarchical laminates",
-  "version": "2",
-  "dateCreated": "2026-12-21",
-  "inLanguage": "en",
   "author": {
     "@type": "Person",
-    "@id": "https://orcid.org/0009-0002-2407-2482",
     "name": "Dylan Taylor",
-    "givenName": "Dylan",
-    "familyName": "Taylor",
-    "jobTitle": "Independent Researcher",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Denver",
-      "addressRegion": "Colorado",
-      "addressCountry": "US"
-    }
+    "sameAs": "https://orcid.org/0009-0002-2407-2482"
   },
-  "isBasedOn": "https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/versions/v1/",
-  "creativeWorkStatus": "Preprint draft",
+  "version": "2",
+  "inLanguage": "en",
+  "url": "https://github.com/DTaylor2027/spectral-variance-laminates",
   "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isBasedOn": "https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/versions/v1/",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Spectral variance in three-dimensional hierarchical laminates",
+    "url": "https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/"
+  },
   "citation": {
     "@type": "Dataset",
-    "@id": "https://doi.org/10.7910/DVN/GMCAUS",
-    "identifier": "10.7910/DVN/GMCAUS",
     "name": "Replication data for Spectral variance in three-dimensional hierarchical laminates",
+    "identifier": "https://doi.org/10.7910/DVN/GMCAUS",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 }

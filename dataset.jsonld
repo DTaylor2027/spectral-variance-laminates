@@ -2,7 +2,6 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Replication data for Spectral variance in three-dimensional hierarchical laminates",
-  "dateCreated": "2026-12-21",
   "inLanguage": "en",
   "creator": {
     "@type": "Person",
@@ -18,7 +17,7 @@
       "addressCountry": "US"
     }
   },
-  "description": "Exact rational spectral moments for 21 finite laminates at equal phase fractions, with Python verification code for version 2 of the manuscript.",
+  "description": "Replication materials for Version 2 of Spectral variance in three-dimensional hierarchical laminates. The archive contains rational construction parameters, two evaluations of the two-stage example, exact inequality certificates, symbolic checks of the small-angle construction, tests of transfer and periodic estimates, fixed-frame grid verification, negative controls and reference output. All data are computational. The programs use Python with NumPy and SymPy and a C++17 compiler. The finite computations complement the analytic arguments in the paper. The DOI identifies the dataset.",
   "about": {
     "@type": "ScholarlyArticle",
     "name": "Spectral variance in three-dimensional hierarchical laminates",
