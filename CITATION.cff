@@ -1,16 +1,15 @@
 cff-version: 1.2.0
-message: "Please cite the preprint for the mathematical results. The replication package has a separate DOI, 10.7910/DVN/GMCAUS."
-type: software
-title: "Verification programs for Spectral variance in three-dimensional hierarchical laminates"
+message: "Cite the preprint for the results and the separate Harvard Dataverse record for replication."
+title: "Spectral variance in three-dimensional hierarchical laminates"
 authors:
   - family-names: "Taylor"
     given-names: "Dylan"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0002-2407-2482"
 version: "2"
-license: "CC0-1.0"
+url: "https://github.com/DTaylor2027/spectral-variance-laminates"
+license: "CC-BY-4.0"
 preferred-citation:
-  license: "CC-BY-4.0"
   type: unpublished
   title: "Spectral variance in three-dimensional hierarchical laminates"
   authors:
@@ -20,4 +19,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-2407-2482"
   year: 2026
   version: "2"
-  notes: "Preprint, version 2, 21 December 2026."
+  url: "https://github.com/DTaylor2027/spectral-variance-laminates"
+  notes: "Preprint, Version 2"
+  license: "CC-BY-4.0"
