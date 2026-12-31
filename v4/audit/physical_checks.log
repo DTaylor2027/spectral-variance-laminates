@@ -1,0 +1,6 @@
+Version 2: coarse interval insufficient, full endpoints pass, weights sum to one, angular coefficient passes
+G 0.3303208530556193354321311
+S 0.3470046546724214046611768
+example 0.3328467498462172634270600
+crossing 0.0000001989162490652494149
+162 physical splits with cuts passed all identities
