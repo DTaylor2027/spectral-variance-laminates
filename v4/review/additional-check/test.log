@@ -1,0 +1,18 @@
+S0N 12 passed
+S0N 13 passed
+S0F 12 passed
+S0F 13 passed
+S1N 12 passed
+S1N 13 passed
+S1F 12 passed
+S1F 13 passed
+G0 12 passed
+G0 13 passed
+G0 23 passed
+G1 12 passed
+G1 13 passed
+G1 23 passed
+G2 12 passed
+G2 13 passed
+G2 23 passed
+102 trace comparisons and 102 subdivision identities passed, with 4 negative controls

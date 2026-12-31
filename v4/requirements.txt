@@ -1,0 +1,2 @@
+# Full reproduction suite on Python 3.12. The five core checks use only the standard library.
+numpy==2.3.5

@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Spectral variance in three-dimensional hierarchical laminates",
+  "version": "4",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Preprint",
+  "author": {
+    "@type": "Person",
+    "name": "Dylan Taylor",
+    "givenName": "Dylan",
+    "familyName": "Taylor",
+    "identifier": "https://orcid.org/0009-0002-2407-2482"
+  },
+  "abstract": "We study the variance of the normalized trace spectral measure of a three-dimensional two-phase hierarchical laminate at prescribed mean. An earlier stopping rule for a matrix comparison gives a uniform lower bound of 0.330320853055 for the normalized variance ratio and a limiting bound of 0.347004654672 as the scaled mean shift tends to zero. Two exact calculations certify the scalar inequalities.\n\nWe characterize reachable matrix states, determine sharp visit probabilities under monotonicity and construct first hits where every commuting continuation trial is strictly suboptimal. Using arithmetic tensor geometry, we show that the cost of representing the joint law of three observations at a first hit can grow without bound while both moments remain fixed.",
+  "url": "https://github.com/DTaylor2027/spectral-variance-laminates/blob/preprint-4/v4/paper.pdf",
+  "numberOfPages": 54,
+  "keywords": [
+    "hierarchical laminates",
+    "spectral variance",
+    "matrix inequalities",
+    "first-hit distributions",
+    "arithmetic tensor geometry"
+  ],
+  "isBasedOn": [
+    "https://github.com/DTaylor2027/spectral-variance-laminates/blob/main/spectral-variance-v2-dylan-taylor.md",
+    "https://airr.science/papers/ARR-2026-2QKMHWYAZA9Q0SQG/"
+  ],
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://raw.githubusercontent.com/DTaylor2027/spectral-variance-laminates/preprint-4/v4/paper.pdf"
+  }
+}

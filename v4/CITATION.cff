@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Cite the Version 4 preprint for the results. Identify the version and commit for computations."
+title: "Spectral variance in three-dimensional hierarchical laminates"
+authors:
+  - family-names: "Taylor"
+    given-names: "Dylan"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0002-2407-2482"
+version: "4"
+url: "https://github.com/DTaylor2027/spectral-variance-laminates/blob/preprint-4/v4/paper.pdf"
+repository-code: "https://github.com/DTaylor2027/spectral-variance-laminates"
+preferred-citation:
+  type: unpublished
+  title: "Spectral variance in three-dimensional hierarchical laminates"
+  authors:
+    - family-names: "Taylor"
+      given-names: "Dylan"
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0002-2407-2482"
+  year: 2026
+  version: "4"
+  url: "https://github.com/DTaylor2027/spectral-variance-laminates/blob/preprint-4/v4/paper.pdf"
+  notes: "Preprint, Version 4, 31 December 2026"

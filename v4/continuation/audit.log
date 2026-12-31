@@ -1,0 +1,10 @@
+T0 shape (22, 10, 10, 5, 2) built 1.8
+T0 leaves 5 elapsed 1.9
+T1 shape (22, 10, 10, 5, 2) built 1.8
+T1 leaves 370 elapsed 4.2
+G0 shape (22, 10, 10, 6, 2) built 2.2
+G0 leaves 5 elapsed 2.2
+G1 shape (31, 22, 10, 6, 2) built 8.9
+G1 leaves 96 elapsed 9.8
+G2 shape (19, 31, 10, 6, 2) built 6.7
+G2 leaves 77 elapsed 7.9

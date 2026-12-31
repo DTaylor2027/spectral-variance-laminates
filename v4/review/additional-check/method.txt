@@ -1,0 +1,33 @@
+## A separate certificate for the scalar bounds
+
+### An unshifted logarithm bound
+
+The new program orthant.py uses the stopping domains and score in §20. It replaces the shifted rational approximation and its constant term by one rational function of $x=z/h\ge0$. In ascending powers take
+
+! Q=(1716,5544,6930,4200,1260,168,7),
+! N=(0,1716,4686,4730,2154,2136/5,283/10,1/7).
+
+The code checks $Q>0$ on the nonnegative axis by coefficients and verifies
+
+! (1+x)(N'Q-NQ')-Q^2=x^{13}.
+
+Since $N(0)=0$, integration gives $N/Q\ge\log(1+x)$. Replace only the undifferentiated logarithm. Its coefficient in the score is positive. Retain the exact rational derivatives.
+
+### Checking positivity on each chart
+
+Both S edges use the ordered triple without permutation. The three G charts each use all three edges. Put $z_i=x_i/t_i$, with $t_1=l$ the chart denominator of §20 and $t_2=t_3=1$. Write $D_i=(h+z_i)^2 h^6 Q(z_i/h)$. The program expands
+
+! l^{11}D_1D_2D_3(C-\bar J)
+
+in ordinary powers. The coordinate denominator uses degree eight and the score adds at most three. The multiplier is positive at all finite chart points. The polynomial extends to the limiting faces. No a priori interpolation degree is used.
+
+For each cube variable $x$ substitute $x=y/(1+y)$ and clear $(1+y)^d$ at its actual degree $d$. Each coefficient in the three new variables is a quadratic in the edge coordinate $u$. Check strict positivity on $[0,1]$ by testing endpoints and any interior minimum. Nonnegative powers give the sign at finite parameters. Positive leading coefficients after restriction to any face give the same sign at infinity in the original compactification.
+
+If a box fails this sufficient test, split one variable by substituting $y/(2+y)$ and $1+2y$ for $y$, clearing $(2+y)^d$ on the first child. In the original coordinate these maps cover the left and right halves. All computations use exact integers or fractions.
+
+|Charts|Edge tests|Accepted boxes|Maximum depth|
+|S0N, S0F, S1N, S1F|8|80|19|
+|G0, G1, G2|9|140|20|
+|Total|17|220|20|
+
+The companion test checks 102 trace values and 102 subdivision identities. Four invalid quadratics must fail. The calculation uses no code from the manuscript verifiers. All three calculations still depend on the analytic reduction to these domains.
