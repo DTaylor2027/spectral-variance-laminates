@@ -1,0 +1,13 @@
+[[Fraction(-42, 71), Fraction(19, 71), Fraction(54, 71)], [Fraction(51, 71), Fraction(-18, 71), Fraction(46, 71)], [Fraction(26, 71), Fraction(66, 71), Fraction(-3, 71)]]
+S
+atoms 8 spectra 2 initial marginal sizes [6, 6, 4]
+minimum separation 476241574889/10082000000000 approx 0.04723681560097203
+minimum separation 91658144163/2016400000000 approx 0.04545633017407261
+minimum separation 25662810993/252050000000 approx 0.10181634990279706
+All 512 normalized entries verified
+G
+atoms 10 spectra 3 initial marginal sizes [7, 7, 6]
+minimum separation 13421951587/504100000000 approx 0.026625573471533426
+minimum separation 17390538159/504100000000 approx 0.03449819115056536
+minimum separation 76909117341/1008200000000 approx 0.07628359188752232
+All 1000 normalized entries verified
