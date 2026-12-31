@@ -1,5 +1,15 @@
 # Spectral variance in three-dimensional hierarchical laminates
 
+**Dylan Taylor** · [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482) · Version 4 · 31 December 2026
+
+[Read the Version 4 preprint (PDF)](v4/paper.pdf) · [Source and verification guide](v4/) · [Citation](v4/paper.bib) · [Terms](v4/LICENSE.md)
+
+Version 4 improves the uniform lower bound on the normalized spectral variance ratio to 0.330320853055 for finite three-dimensional hierarchical laminates. In the model and in the small-shift limit for physical laminates, the coefficient exceeds 0.347004654672. The paper also characterizes reachable states, analyzes continuation costs and applies arithmetic tensor geometry to joint observations at first hits. The sharp variance coefficient remains open.
+
+The original Version 4 manuscript text is licensed under CC BY 4.0. The author dedicates the new replication material to the public domain under CC0 as detailed in the [Version 4 terms](v4/LICENSE.md). See §24 for the scope of verification and AI assistance.
+
+## Version 2 archive
+
 **Dylan Taylor** · Independent Researcher · Denver, Colorado, USA  
 [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482) · Version 2 · 23 December 2026
 
