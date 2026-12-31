@@ -1,0 +1,18 @@
+T0N 0 1 6600 identical
+T0F 0 1 6600 identical
+T1N 0 1 6600 identical
+T1F 0 1 6600 identical
+R0N 0 1 6600 identical
+R0F 0 1 6600 identical
+R1N 0 1 6600 identical
+R1F 0 1 6600 identical
+G0 0 1 6600 identical
+G0 0 2 6600 identical
+G0 1 2 6600 identical
+G1 0 1 20460 identical
+G1 0 2 20460 identical
+G1 1 2 20460 identical
+G2 0 1 17670 identical
+G2 0 2 17670 identical
+G2 1 2 17670 identical
+tables 17 total 186990
