@@ -1,0 +1,18 @@
+S0N 12 degrees 27 11 11 boxes 1 depth 0
+S0N 13 degrees 27 11 11 boxes 1 depth 0
+S0F 12 degrees 27 11 11 boxes 5 depth 4
+S0F 13 degrees 27 11 11 boxes 5 depth 4
+S1N 12 degrees 27 11 11 boxes 1 depth 0
+S1N 13 degrees 27 11 11 boxes 1 depth 0
+S1F 12 degrees 27 11 11 boxes 30 depth 17
+S1F 13 degrees 27 11 11 boxes 36 depth 19
+G0 12 degrees 27 11 11 boxes 5 depth 4
+G0 13 degrees 27 11 11 boxes 5 depth 4
+G0 23 degrees 27 11 11 boxes 1 depth 0
+G1 12 degrees 38 27 11 boxes 57 depth 19
+G1 13 degrees 38 27 11 boxes 20 depth 19
+G1 23 degrees 38 27 11 boxes 20 depth 19
+G2 12 degrees 22 38 11 boxes 1 depth 0
+G2 13 degrees 22 38 11 boxes 30 depth 20
+G2 23 degrees 22 38 11 boxes 1 depth 0
+complete 17 cases 220 boxes
