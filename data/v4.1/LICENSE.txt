@@ -1,0 +1,11 @@
+CC0 1.0 Universal
+Dylan Taylor, 2027
+
+To the extent permitted by law, the author dedicates the replication data,
+verification programs, recorded outputs, checksums and documentation to
+the public domain under CC0 1.0 Universal.
+
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Earlier CC0 dedications remain in force. The manuscript is distributed
+separately under its own terms. Third-party software retains its own license.

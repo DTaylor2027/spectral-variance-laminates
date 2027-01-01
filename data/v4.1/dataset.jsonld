@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Replication data for Spectral variance in three-dimensional hierarchical laminates",
+  "description": "Exact computational records for the Version 4.1 laminate preprint. The archive contains rational construction inputs, path and joint-law data, Bernstein certificate programs, independent checks, reference logs and CSV tables of coefficient counts, box counts, moment bounds and first-hit atoms.",
+  "url": "https://github.com/DTaylor2027/spectral-variance-laminates/tree/main/data/v4.1",
+  "version": "4.1",
+  "datePublished": "2027-01-01",
+  "inLanguage": "en",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "creator": {
+    "@type": "Person",
+    "name": "Dylan Taylor",
+    "@id": "https://orcid.org/0009-0002-2407-2482"
+  },
+  "keywords": [
+    "spectral variance",
+    "hierarchical laminates",
+    "Bernstein polynomials",
+    "first-hit laws"
+  ],
+  "isBasedOn": "https://github.com/DTaylor2027/spectral-variance-laminates/releases/tag/preprint-4.1",
+  "subjectOf": {
+    "@type": "ScholarlyArticle",
+    "name": "Spectral variance in three-dimensional hierarchical laminates",
+    "version": "4.1",
+    "url": "https://github.com/DTaylor2027/spectral-variance-laminates/blob/f804ccfbe7b95365dbf678557d94fcb41dd8f675/v4.1/paper.pdf"
+  },
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/zip",
+    "contentUrl": "https://raw.githubusercontent.com/DTaylor2027/spectral-variance-laminates/main/data/v4.1/spectral-variance-v4.1-replication.zip"
+  }
+}
