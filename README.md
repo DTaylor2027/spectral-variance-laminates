@@ -6,6 +6,10 @@
 
 Version 4.1 preserves the bounds of **0.330320853055** for finite physical trees and **0.347004654672** in the model and physical small-shift limit. Appendices A and B identify the certificate programs and document the construction reruns. Section 22 quotes the two external results used for the conditional wire-length estimates. The variance bounds are independent of those results.
 
+**[Download the Version 4.1 replication dataset (ZIP)](https://raw.githubusercontent.com/DTaylor2027/spectral-variance-laminates/main/data/v4.1/spectral-variance-v4.1-replication.zip)** · [Browse tables, documentation and checksums](data/v4.1/) · [Cite the dataset](data/v4.1/CITATION.cff)
+
+The standalone CC0 dataset includes the construction inputs, path and joint-law records, verification programs, reference logs and four CSV tables. The [Version 2 dataset](https://github.com/DTaylor2027/spectral-variance-laminates/releases/download/v2/spectral-variance-v2-replication.tar.gz) remains available separately.
+
 ## Version 4 archive
 
 **Dylan Taylor** · [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482) · Version 4 · 31 December 2026
@@ -40,7 +44,7 @@ The paper also gives lower bounds for arbitrary normals. The coefficient is √(
 
 Download the HTML files and open them locally for offline reading with native MathML. The [split proof](split-lemma.html) and [comparison supplement](comparison.html) are self-contained reading copies. The PDF was typeset from the HTML. The LaTeX file provides a separate editable source. Run pdfLaTeX twice to resolve internal links.
 
-## Data and reproducibility
+## Version 2 data and reproducibility
 
 The Harvard Dataverse identifier [10.7910/DVN/GMCAUS](https://doi.org/10.7910/DVN/GMCAUS) is reserved for the replication dataset. Use the Version 2 archive named `spectral-variance-v2-replication.tar.gz` and its accompanying README. From the extracted directory, install the pinned requirements and run `python3 -B run_all.py` with a C++17 compiler available. The archive includes construction parameters, certificates, background checks, the fixed-frame grid verifier, and recorded results. The checks rely on the mathematical reductions in the paper.
 
