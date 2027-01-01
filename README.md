@@ -1,5 +1,13 @@
 # Spectral variance in three-dimensional hierarchical laminates
 
+**Dylan Taylor** · [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482) · Version 4.1 · 1 January 2027
+
+[Read the revised paper](v4.1/paper.pdf) · [Verification guide](v4.1/) · [Complete release](https://github.com/DTaylor2027/spectral-variance-laminates/releases/tag/preprint-4.1) · [Citation](v4.1/paper.bib) · [Terms](v4.1/LICENSE.md)
+
+Version 4.1 preserves the bounds of **0.330320853055** for finite physical trees and **0.347004654672** in the model and physical small-shift limit. Appendices A and B identify the certificate programs and document the construction reruns. Section 22 quotes the two external results used for the conditional wire-length estimates. The variance bounds are independent of those results.
+
+## Version 4 archive
+
 **Dylan Taylor** · [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482) · Version 4 · 31 December 2026
 
 [Read the Version 4 preprint (PDF)](v4/paper.pdf) · [Source and verification guide](v4/) · [Citation](v4/paper.bib) · [Terms](v4/LICENSE.md)
